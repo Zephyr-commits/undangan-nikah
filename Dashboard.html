@@ -79,7 +79,7 @@
               <th class="p-3">No. WA</th>
               <th class="p-3">Status WA</th>
               <th class="p-3">RSVP</th>
-              <th class="p-3">Aksi</th>
+              <th class="p-3">Aksi (Acara 1 &amp; 2)</th>
             </tr>
           </thead>
           <tbody id="table-body" class="divide-y divide-slate-200">
@@ -101,12 +101,12 @@
               <input type="text" id="cfg-judul_mempelai" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Acara</label>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Acara 1</label>
               <input type="date" id="cfg-tanggal" oninput="updateDatePreview()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
               <p id="preview-tanggal" class="text-[11px] text-slate-500 mt-1"></p>
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Waktu Acara</label>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Waktu Acara 1</label>
               <div class="flex items-center gap-2">
                 <input type="time" id="cfg-waktu-mulai" oninput="updateTimePreview()" class="flex-1 border border-slate-300 rounded-lg px-2 py-2 text-sm" />
                 <span class="text-xs text-slate-400">s/d</span>
@@ -120,8 +120,50 @@
               <p id="preview-waktu" class="text-[11px] text-slate-500 mt-1">Kosongkan jam selesai untuk menampilkan "- Selesai"</p>
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Link Google Maps</label>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Link Google Maps Acara 1</label>
               <input type="url" id="cfg-maps_url" placeholder="https://maps.google.com/..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Alamat / Lokasi Acara 1</label>
+            <input type="text" id="cfg-lokasi" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+
+          <!-- ACARA 2 / SESI 2 (?acara=2) -->
+          <div class="p-4 bg-blue-50/50 border border-blue-200 rounded-xl space-y-4">
+            <div>
+              <h3 class="text-sm font-bold text-slate-800">Acara 2 / Sesi 2 (Opsional — untuk link <code>?acara=2</code>)</h3>
+              <p class="text-[11px] text-slate-500">Jika dikosongkan, link <code>?acara=2</code> akan otomatis memakai jadwal Acara 1.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Acara 2</label>
+                <input type="date" id="cfg-tanggal_2" oninput="updateDatePreview2()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+                <p id="preview-tanggal_2" class="text-[11px] text-slate-500 mt-1"></p>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Waktu Acara 2</label>
+                <div class="flex items-center gap-2">
+                  <input type="time" id="cfg-waktu-mulai_2" oninput="updateTimePreview2()" class="flex-1 bg-white border border-slate-300 rounded-lg px-2 py-2 text-sm" />
+                  <span class="text-xs text-slate-400">s/d</span>
+                  <input type="time" id="cfg-waktu-selesai_2" oninput="updateTimePreview2()" class="flex-1 bg-white border border-slate-300 rounded-lg px-2 py-2 text-sm" />
+                  <select id="cfg-zona_2" onchange="updateTimePreview2()" class="bg-white border border-slate-300 rounded-lg px-2 py-2 text-sm">
+                    <option value="WIB">WIB</option>
+                    <option value="WITA">WITA</option>
+                    <option value="WIT">WIT</option>
+                  </select>
+                </div>
+                <p id="preview-waktu_2" class="text-[11px] text-slate-500 mt-1">Kosongkan jam selesai untuk menampilkan "- Selesai"</p>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Alamat / Lokasi Acara 2</label>
+                <input type="text" id="cfg-lokasi_2" placeholder="Lokasi acara sesi ke-2" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Link Google Maps Acara 2</label>
+                <input type="url" id="cfg-maps_url_2" placeholder="https://maps.google.com/..." class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
             </div>
           </div>
 
@@ -168,10 +210,6 @@
             </div>
           </div>
 
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Alamat / Lokasi Acara</label>
-            <input type="text" id="cfg-lokasi" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-          </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">URL Foto Cover (Link langsung gambar)</label>
             <input type="url" id="cfg-foto_cover" oninput="previewCover()" placeholder="https://..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
@@ -245,7 +283,7 @@
   </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbzreCeS9aD9UNkBNTRXhLJpYfoFb_IXCrnl5vBFB9Ied-nBZrvlMXGSLoF5Syw-YHpb7A/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwU98NT6qkdJ25dKAxR9qXNhpNxxPakwkNwPslSeAoS3DVd0Tax-r_rjqtlrsP7axAf/exec';
     const BASE_INVITE_URL = 'https://zephyr-commits.github.io/undangan-nikah/';
 
     let sessionToken = localStorage.getItem('inv_token') || '';
@@ -278,29 +316,50 @@
       document.getElementById('preview-tanggal').innerText = val ? 'Tampilan: ' + formatTanggalIndo(val) : '';
     }
 
-    function formatWaktuIndo() {
-      const mulai = document.getElementById('cfg-waktu-mulai').value.replace(':', '.');
-      const selesai = document.getElementById('cfg-waktu-selesai').value.replace(':', '.');
-      const zona = document.getElementById('cfg-zona').value || 'WIB';
+    function updateDatePreview2() {
+      const val = document.getElementById('cfg-tanggal_2').value;
+      document.getElementById('preview-tanggal_2').innerText = val ? 'Tampilan: ' + formatTanggalIndo(val) : '';
+    }
+
+    function formatWaktuIndo(suffix = '') {
+      const mulai = document.getElementById('cfg-waktu-mulai' + suffix).value.replace(':', '.');
+      const selesai = document.getElementById('cfg-waktu-selesai' + suffix).value.replace(':', '.');
+      const zona = document.getElementById('cfg-zona' + suffix).value || 'WIB';
       if (!mulai) return '';
       if (!selesai) return `Pukul ${mulai} ${zona} - Selesai`;
       return `Pukul ${mulai} - ${selesai} ${zona}`;
     }
 
-    function parseWaktuIndo(str) {
-      if (!str) return;
+    function parseWaktuIndo(str, suffix = '') {
+      const mulaiEl = document.getElementById('cfg-waktu-mulai' + suffix);
+      const selesaiEl = document.getElementById('cfg-waktu-selesai' + suffix);
+      const zonaEl = document.getElementById('cfg-zona' + suffix);
+      mulaiEl.value = '';
+      selesaiEl.value = '';
+      zonaEl.value = 'WIB';
+      if (!str) {
+        if (suffix === '_2') updateTimePreview2(); else updateTimePreview();
+        return;
+      }
       const times = str.match(/\d{2}[:.]\d{2}/g) || [];
-      if (times[0]) document.getElementById('cfg-waktu-mulai').value = times[0].replace('.', ':');
-      if (times[1]) document.getElementById('cfg-waktu-selesai').value = times[1].replace('.', ':');
-      if (/WITA/i.test(str)) document.getElementById('cfg-zona').value = 'WITA';
-      else if (/WIT/i.test(str)) document.getElementById('cfg-zona').value = 'WIT';
-      else document.getElementById('cfg-zona').value = 'WIB';
-      updateTimePreview();
+      if (times[0]) mulaiEl.value = times[0].replace('.', ':');
+      if (times[1]) selesaiEl.value = times[1].replace('.', ':');
+      if (/WITA/i.test(str)) zonaEl.value = 'WITA';
+      else if (/WIT/i.test(str)) zonaEl.value = 'WIT';
+      else zonaEl.value = 'WIB';
+      if (suffix === '_2') updateTimePreview2(); else updateTimePreview();
     }
 
     function updateTimePreview() {
-      const hasil = formatWaktuIndo();
+      const hasil = formatWaktuIndo('');
       document.getElementById('preview-waktu').innerText = hasil
+        ? 'Tampilan: ' + hasil
+        : 'Kosongkan jam selesai untuk menampilkan "- Selesai"';
+    }
+
+    function updateTimePreview2() {
+      const hasil = formatWaktuIndo('_2');
+      document.getElementById('preview-waktu_2').innerText = hasil
         ? 'Tampilan: ' + hasil
         : 'Kosongkan jam selesai untuk menampilkan "- Selesai"';
     }
@@ -397,9 +456,12 @@
         }
         const isAdmin = userRole === 'admin';
         tbody.innerHTML = data.map(t => {
-          const inviteLink = `${BASE_INVITE_URL}?to=${encodeURIComponent(t.Nama_Tamu)}`;
-          const waText = `Halo ${t.Nama_Tamu}, kami mengundang Anda ke acara pernikahan kami. Silakan buka tautan undangan berikut:\n\n${inviteLink}\n\nTerima kasih.`;
-          const waUrl = `https://wa.me/${t.No_WA}?text=${encodeURIComponent(waText)}`;
+          const inviteLink1 = `${BASE_INVITE_URL}?to=${encodeURIComponent(t.Nama_Tamu)}`;
+          const inviteLink2 = `${BASE_INVITE_URL}?to=${encodeURIComponent(t.Nama_Tamu)}&acara=2`;
+          const waText1 = `Halo ${t.Nama_Tamu}, kami mengundang Anda ke acara pernikahan kami. Silakan buka tautan undangan berikut:\n\n${inviteLink1}\n\nTerima kasih.`;
+          const waText2 = `Halo ${t.Nama_Tamu}, kami mengundang Anda ke acara pernikahan kami. Silakan buka tautan undangan berikut:\n\n${inviteLink2}\n\nTerima kasih.`;
+          const waUrl1 = `https://wa.me/${t.No_WA}?text=${encodeURIComponent(waText1)}`;
+          const waUrl2 = `https://wa.me/${t.No_WA}?text=${encodeURIComponent(waText2)}`;
           return `
             <tr class="hover:bg-slate-50">
               <td class="p-3 font-medium">${t.Nama_Tamu}</td>
@@ -407,8 +469,10 @@
               <td class="p-3"><span class="text-xs px-2 py-1 rounded-full ${t.Status_Kirim === 'Sudah' ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-600'}">${t.Status_Kirim}</span></td>
               <td class="p-3 text-xs">${t.Konfirmasi || '-'} (${t.Jumlah_Tamu || 0} org)</td>
               <td class="p-3 flex flex-wrap gap-1.5">
-                <a href="${waUrl}" target="_blank" onclick="markSent(${t.rowIndex})" class="bg-emerald-600 text-white text-xs px-2.5 py-1.5 rounded-lg hover:bg-emerald-700">Kirim WA</a>
-                <button onclick="navigator.clipboard.writeText('${inviteLink}'); alert('Link disalin!')" class="border border-slate-300 text-xs px-2.5 py-1.5 rounded-lg hover:bg-slate-100">Salin</button>
+                <a href="${waUrl1}" target="_blank" onclick="markSent(${t.rowIndex})" class="bg-emerald-600 text-white text-xs px-2.5 py-1.5 rounded-lg hover:bg-emerald-700">WA 1</a>
+                <button onclick="navigator.clipboard.writeText('${inviteLink1}'); alert('Link Acara 1 disalin!')" class="border border-slate-300 text-xs px-2.5 py-1.5 rounded-lg hover:bg-slate-100">Salin 1</button>
+                <a href="${waUrl2}" target="_blank" onclick="markSent(${t.rowIndex})" class="bg-blue-600 text-white text-xs px-2.5 py-1.5 rounded-lg hover:bg-blue-700">WA 2</a>
+                <button onclick="navigator.clipboard.writeText('${inviteLink2}'); alert('Link Acara 2 disalin!')" class="border border-blue-200 text-blue-700 text-xs px-2.5 py-1.5 rounded-lg hover:bg-blue-50">Salin 2</button>
                 ${isAdmin ? `<button onclick="deleteTamu(${t.rowIndex})" class="text-rose-600 border border-rose-200 text-xs px-2.5 py-1.5 rounded-lg hover:bg-rose-50">Hapus</button>` : ''}
               </td>
             </tr>`;
@@ -488,19 +552,22 @@
         const c = json.data;
         [
           'judul_mempelai', 'tanggal', 'lokasi', 'maps_url',
+          'tanggal_2', 'lokasi_2', 'maps_url_2',
           'ayah_pria', 'ibu_pria', 'foto_pria',
           'ayah_wanita', 'ibu_wanita', 'foto_wanita',
           'foto_cover', 'foto_galeri', 'bank_nama', 'bank_norek', 'bank_atas_nama', 'qris_url'
         ].forEach(k => {
           const el = document.getElementById('cfg-' + k);
-          if (el) el.value = (k === 'tanggal') ? parseTanggalIndoToISO(c[k]) : (c[k] || '');
+          if (el) el.value = (k === 'tanggal' || k === 'tanggal_2') ? parseTanggalIndoToISO(c[k]) : (c[k] || '');
         });
         previewFotoPria();
         previewFotoWanita();
         previewCover();
         previewQRIS();
         updateDatePreview();
-        parseWaktuIndo(c.waktu || '');
+        updateDatePreview2();
+        parseWaktuIndo(c.waktu || '', '');
+        parseWaktuIndo(c.waktu_2 || '', '_2');
       }
     }
 
@@ -536,14 +603,19 @@
       const config = {};
       [
         'judul_mempelai', 'tanggal', 'waktu', 'lokasi', 'maps_url',
+        'tanggal_2', 'waktu_2', 'lokasi_2', 'maps_url_2',
         'ayah_pria', 'ibu_pria', 'foto_pria',
         'ayah_wanita', 'ibu_wanita', 'foto_wanita',
         'foto_cover', 'foto_galeri', 'bank_nama', 'bank_norek', 'bank_atas_nama', 'qris_url'
       ].forEach(k => {
         if (k === 'tanggal') {
           config[k] = formatTanggalIndo(document.getElementById('cfg-tanggal').value);
+        } else if (k === 'tanggal_2') {
+          config[k] = formatTanggalIndo(document.getElementById('cfg-tanggal_2').value);
         } else if (k === 'waktu') {
-          config[k] = formatWaktuIndo();
+          config[k] = formatWaktuIndo('');
+        } else if (k === 'waktu_2') {
+          config[k] = formatWaktuIndo('_2');
         } else {
           config[k] = document.getElementById('cfg-' + k).value.trim();
         }
