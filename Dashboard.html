@@ -41,15 +41,16 @@
         <p class="text-xs text-slate-500 mt-0.5">Terhubung aman ke Google Sheets via Session Token</p>
       </div>
       <div class="flex gap-2">
-        <button onclick="loadTamu()" class="bg-white border border-slate-300 text-slate-700 text-xs px-3 py-2 rounded-lg hover:bg-slate-100">Refresh</button>
+        <button onclick="refreshAll()" class="bg-white border border-slate-300 text-slate-700 text-xs px-3 py-2 rounded-lg hover:bg-slate-100">Refresh</button>
         <button onclick="logout()" class="bg-rose-50 text-rose-600 border border-rose-200 text-xs px-3 py-2 rounded-lg hover:bg-rose-100">Keluar</button>
       </div>
     </div>
 
     <!-- Tabs -->
-    <div class="flex gap-2 border-b border-slate-200 mb-6">
-      <button onclick="switchTab('tamu')" id="tab-tamu" class="px-4 py-2 text-sm font-medium border-b-2 border-slate-900 text-slate-900">Daftar Tamu & WA</button>
-      <button onclick="switchTab('editor')" id="tab-editor" class="hidden px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800">Editor Undangan</button>
+    <div class="flex gap-2 border-b border-slate-200 mb-6 overflow-x-auto">
+      <button onclick="switchTab('tamu')" id="tab-tamu" class="whitespace-nowrap px-4 py-2 text-sm font-medium border-b-2 border-slate-900 text-slate-900">Daftar Tamu & WA</button>
+      <button onclick="switchTab('editor')" id="tab-editor" class="hidden whitespace-nowrap px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800">Editor Undangan</button>
+      <button onclick="switchTab('hadiah')" id="tab-hadiah" class="hidden whitespace-nowrap px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800">Rekap Hadiah</button>
     </div>
 
     <!-- TAB 1: DAFTAR TAMU -->
@@ -92,7 +93,7 @@
     <div id="view-editor" class="hidden">
       <div class="bg-white p-6 rounded-xl border border-slate-200">
         <h2 class="text-base font-bold text-slate-900 mb-1">Edit Konten Undangan</h2>
-        <p class="text-xs text-slate-500 mb-5">Perubahan langsung tersimpan ke Google Sheets dan otomatis tampil di halaman undangan.</p>
+        <p class="text-xs text-slate-500 mb-5">Semua perubahan langsung tersimpan ke Google Sheets dan otomatis tampil di halaman undangan.</p>
         <form id="form-config" class="space-y-4">
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
@@ -136,11 +137,65 @@
             <label class="block text-xs font-medium text-slate-600 mb-1">URL Foto Galeri (pisahkan dengan tanda koma)</label>
             <textarea id="cfg-foto_galeri" rows="2" placeholder="https://img1.jpg, https://img2.jpg" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"></textarea>
           </div>
+
+          <hr class="border-slate-200 my-2" />
+          <h3 class="text-sm font-bold text-slate-800">Amplop Digital (Transfer Bank & QRIS)</h3>
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Nama Bank</label>
+              <input type="text" id="cfg-bank_nama" placeholder="BCA / Mandiri / BRI" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Nomor Rekening</label>
+              <input type="text" id="cfg-bank_norek" placeholder="1234567890" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Atas Nama</label>
+              <input type="text" id="cfg-bank_atas_nama" placeholder="Nama pemilik rekening" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">URL Gambar QRIS</label>
+            <input type="url" id="cfg-qris_url" oninput="previewQRIS()" placeholder="https://..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <img id="preview-qris-img" src="" alt="Preview QRIS" class="mt-2 h-36 rounded-lg object-contain border border-slate-200 bg-white p-1 hidden" />
+          </div>
+
           <div class="flex items-center gap-3 pt-2">
             <button type="submit" id="btn-save-cfg" class="bg-slate-900 text-white px-6 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800">Simpan Perubahan Undangan</button>
             <span id="cfg-status" class="text-xs text-emerald-600 hidden">Tersimpan!</span>
           </div>
         </form>
+      </div>
+    </div>
+
+    <!-- TAB 3: REKAP HADIAH (Admin Only) -->
+    <div id="view-hadiah" class="hidden">
+      <div class="grid grid-cols-2 gap-3 mb-6">
+        <div class="bg-white p-4 rounded-xl border border-slate-200">
+          <p class="text-xs text-slate-500">Total Pengirim</p>
+          <p id="stat-hadiah-count" class="text-2xl font-bold mt-1">0</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200">
+          <p class="text-xs text-slate-500">Total Nominal Tercatat</p>
+          <p id="stat-hadiah-total" class="text-2xl font-bold text-emerald-600 mt-1">Rp 0</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-100 text-slate-600 text-xs uppercase">
+            <tr>
+              <th class="p-3">Waktu</th>
+              <th class="p-3">Nama Pengirim</th>
+              <th class="p-3">Metode</th>
+              <th class="p-3">Nominal</th>
+              <th class="p-3">Catatan</th>
+            </tr>
+          </thead>
+          <tbody id="table-hadiah-body" class="divide-y divide-slate-200">
+            <tr><td colspan="5" class="p-4 text-center text-slate-400">Memuat data hadiah...</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
@@ -212,9 +267,17 @@
       document.getElementById('role-badge').innerText = userRole;
       const isAdmin = userRole === 'admin';
       document.getElementById('tab-editor').classList.toggle('hidden', !isAdmin);
+      document.getElementById('tab-hadiah').classList.toggle('hidden', !isAdmin);
       document.getElementById('admin-add-tamu').classList.toggle('hidden', !isAdmin);
+      refreshAll();
+    }
+
+    function refreshAll() {
       loadTamu();
-      if (isAdmin) loadConfig();
+      if (userRole === 'admin') {
+        loadConfig();
+        loadHadiah();
+      }
     }
 
     function logout() {
@@ -232,14 +295,12 @@
     }
 
     function switchTab(tab) {
-      document.getElementById('view-tamu').classList.toggle('hidden', tab !== 'tamu');
-      document.getElementById('view-editor').classList.toggle('hidden', tab !== 'editor');
-      document.getElementById('tab-tamu').className = tab === 'tamu'
-        ? 'px-4 py-2 text-sm font-medium border-b-2 border-slate-900 text-slate-900'
-        : 'px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800';
-      document.getElementById('tab-editor').className = tab === 'editor'
-        ? 'px-4 py-2 text-sm font-medium border-b-2 border-slate-900 text-slate-900'
-        : 'px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800';
+      ['tamu', 'editor', 'hadiah'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('tab-' + t).className = t === tab
+          ? 'whitespace-nowrap px-4 py-2 text-sm font-medium border-b-2 border-slate-900 text-slate-900'
+          : 'whitespace-nowrap px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800';
+      });
     }
 
     document.getElementById('form-login').addEventListener('submit', async (e) => {
@@ -313,6 +374,33 @@
       }
     }
 
+    async function loadHadiah() {
+      const tbody = document.getElementById('table-hadiah-body');
+      try {
+        const res = await fetch(`${API_URL}?action=getHadiah&token=${encodeURIComponent(sessionToken)}`);
+        const json = await res.json();
+        if (json.status !== 'success') return;
+        const data = json.data || [];
+        document.getElementById('stat-hadiah-count').innerText = data.length;
+        const total = data.reduce((sum, item) => sum + (Number(item.Nominal) || 0), 0);
+        document.getElementById('stat-hadiah-total').innerText = 'Rp ' + total.toLocaleString('id-ID');
+        if (data.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400">Belum ada konfirmasi hadiah.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = data.map(h => `
+          <tr class="hover:bg-slate-50">
+            <td class="p-3 text-xs text-slate-500">${h.Timestamp || '-'}</td>
+            <td class="p-3 font-medium">${h.Nama || '-'}</td>
+            <td class="p-3 text-xs"><span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${h.Metode || '-'}</span></td>
+            <td class="p-3 font-medium text-emerald-700">Rp ${(Number(h.Nominal) || 0).toLocaleString('id-ID')}</td>
+            <td class="p-3 text-xs text-slate-600">${h.Catatan || '-'}</td>
+          </tr>`).join('');
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-rose-500">Gagal memuat data hadiah.</td></tr>';
+      }
+    }
+
     async function markSent(rowIndex) {
       await fetch(API_URL, {
         method: 'POST',
@@ -354,11 +442,12 @@
       const json = await res.json();
       if (json.status === 'success') {
         const c = json.data;
-        ['judul_mempelai', 'tanggal', 'lokasi', 'maps_url', 'foto_cover', 'foto_galeri'].forEach(k => {
+        ['judul_mempelai', 'tanggal', 'lokasi', 'maps_url', 'foto_cover', 'foto_galeri', 'bank_nama', 'bank_norek', 'bank_atas_nama', 'qris_url'].forEach(k => {
           const el = document.getElementById('cfg-' + k);
           if (el) el.value = (k === 'tanggal') ? parseTanggalIndoToISO(c[k]) : (c[k] || '');
         });
         previewCover();
+        previewQRIS();
         updateDatePreview();
         parseWaktuIndo(c.waktu || '');
       }
@@ -370,13 +459,19 @@
       if (url) { img.src = url; img.classList.remove('hidden'); } else { img.classList.add('hidden'); }
     }
 
+    function previewQRIS() {
+      const url = document.getElementById('cfg-qris_url').value.trim();
+      const img = document.getElementById('preview-qris-img');
+      if (url) { img.src = url; img.classList.remove('hidden'); } else { img.classList.add('hidden'); }
+    }
+
     document.getElementById('form-config').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('btn-save-cfg');
       const status = document.getElementById('cfg-status');
       btn.disabled = true; btn.innerText = 'Menyimpan...';
       const config = {};
-      ['judul_mempelai', 'tanggal', 'waktu', 'lokasi', 'maps_url', 'foto_cover', 'foto_galeri'].forEach(k => {
+      ['judul_mempelai', 'tanggal', 'waktu', 'lokasi', 'maps_url', 'foto_cover', 'foto_galeri', 'bank_nama', 'bank_norek', 'bank_atas_nama', 'qris_url'].forEach(k => {
         if (k === 'tanggal') {
           config[k] = formatTanggalIndo(document.getElementById('cfg-tanggal').value);
         } else if (k === 'waktu') {
