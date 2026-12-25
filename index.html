@@ -21,15 +21,13 @@
     }
     .ornament-line {
       height: 1px;
-      background: linear-gradient(90deg, transparent, #c5a059, transparent);
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
     }
-    /* Cegah drag & tekan lama download gambar */
     img {
       -webkit-user-drag: none;
       user-select: none;
       -webkit-touch-callout: none;
     }
-    /* Animasi Cover Slide Up */
     #cover-overlay {
       transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
     }
@@ -38,7 +36,6 @@
       opacity: 0;
       pointer-events: none;
     }
-    /* Animasi Fade-in & Slide-up saat di-scroll */
     .reveal {
       opacity: 0;
       transform: translateY(24px);
@@ -52,31 +49,13 @@
 </head>
 <body class="antialiased overflow-hidden selection:bg-[#c5a059]/30">
 
-  <!-- 1. COVER / PEMBUKA (TEMA JAWA KLASIK MIRIP CONTOH) -->
-  <div id="cover-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-between py-10 px-6 text-center bg-cover bg-center" style="background-image: radial-gradient(circle at top, #f7eedc, #efe0c2);">
+  <!-- 1. COVER / PEMBUKA (JAWA KLASIK — PAKAI ORNAMEN PNG ASLI) -->
+  <div id="cover-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-between pt-7 pb-6 px-5 text-center bg-cover bg-center" style="background-image: radial-gradient(circle at top, #f7eedc, #efe0c2);">
     <!-- Gradasi lembut atas & bawah saja (tengah foto 100% jernih!) -->
-    <div id="hero-tint" class="absolute inset-0 hidden" style="background: linear-gradient(to bottom, rgba(35, 22, 10, 0.72) 0%, rgba(35, 22, 10, 0.18) 28%, rgba(35, 22, 10, 0.0) 48%, rgba(35, 22, 10, 0.05) 64%, rgba(35, 22, 10, 0.78) 100%);"></div>
+    <div id="hero-tint" class="absolute inset-0 hidden" style="background: linear-gradient(to bottom, rgba(28, 19, 10, 0.78) 0%, rgba(28, 19, 10, 0.35) 26%, rgba(28, 19, 10, 0.0) 42%, rgba(28, 19, 10, 0.0) 68%, rgba(28, 19, 10, 0.75) 100%);"></div>
 
     <!-- Bingkai Garis Emas Tipis -->
-    <div class="pointer-events-none absolute inset-3 z-10 border border-[#d4af37]/55 rounded-2xl"></div>
-
-    <!-- Ornamen Sudut Emas Jawa (4 Pojok) -->
-    <svg class="pointer-events-none absolute top-3 left-3 w-12 h-12 z-10 text-[#d4af37]/90" viewBox="0 0 64 64" fill="none">
-      <path d="M4 4h28M4 4v28M10 10c10 0 14 4 14 14M10 10c0 10 4 14 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="10" cy="10" r="2.5" fill="currentColor"/>
-    </svg>
-    <svg class="pointer-events-none absolute top-3 right-3 w-12 h-12 z-10 text-[#d4af37]/90 scale-x-[-1]" viewBox="0 0 64 64" fill="none">
-      <path d="M4 4h28M4 4v28M10 10c10 0 14 4 14 14M10 10c0 10 4 14 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="10" cy="10" r="2.5" fill="currentColor"/>
-    </svg>
-    <svg class="pointer-events-none absolute bottom-3 left-3 w-12 h-12 z-10 text-[#d4af37]/90 scale-y-[-1]" viewBox="0 0 64 64" fill="none">
-      <path d="M4 4h28M4 4v28M10 10c10 0 14 4 14 14M10 10c0 10 4 14 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="10" cy="10" r="2.5" fill="currentColor"/>
-    </svg>
-    <svg class="pointer-events-none absolute bottom-3 right-3 w-12 h-12 z-10 text-[#d4af37]/90 scale-[-1]" viewBox="0 0 64 64" fill="none">
-      <path d="M4 4h28M4 4v28M10 10c10 0 14 4 14 14M10 10c0 10 4 14 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="10" cy="10" r="2.5" fill="currentColor"/>
-    </svg>
+    <div class="pointer-events-none absolute inset-2.5 z-10 border border-[#d4af37]/50 rounded-2xl"></div>
 
     <!-- Ornamen Sudut Emas Jawa (4 Pojok - pakai file sudut.png) -->
     <img src="sudut.png" alt="" class="pointer-events-none absolute top-2 left-2 w-20 h-20 z-10 object-contain drop-shadow" />
@@ -84,25 +63,24 @@
     <img src="sudut.png" alt="" class="pointer-events-none absolute bottom-2 left-2 w-20 h-20 z-10 object-contain scale-y-[-1] drop-shadow" />
     <img src="sudut.png" alt="" class="pointer-events-none absolute bottom-2 right-2 w-20 h-20 z-10 object-contain scale-[-1] drop-shadow" />
 
-    <!-- Ornamen Gunungan Emas (Tengah Atas - pakai file gunungan.png) -->
+    <!-- BAGIAN ATAS: Gunungan Emas + Judul & Nama 2 Baris (DI ATAS WAJAH) -->
     <div class="relative z-20 w-full max-w-sm">
-      <img src="gunungan.png" alt="Ornamen Gunungan" class="w-40 h-auto mx-auto mb-1 drop-shadow-[0_3px_8px_rgba(0,0,0,0.65)]" />
+      <img src="gunungan.png" alt="Ornamen Gunungan" class="w-36 h-auto mx-auto mb-1 drop-shadow-[0_3px_8px_rgba(0,0,0,0.65)]" />
       <p class="uppercase tracking-[0.26em] text-[10px] text-[#f5e6c8] drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)] mb-0.5">The Wedding Of</p>
       <h1 id="cfg-judul" class="font-serif-jawa text-[28px] sm:text-3xl font-bold text-[#fff3d6] leading-[1.12] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] px-1">
         Fikri Iqbal Zulkaisi<br />&amp; Nur Malisa
       </h1>
     </div>
 
-
-    <!-- BAGIAN BAWAH: Kartu Nama Tamu & Tombol Buka -->
-    <div class="relative z-20 w-full max-w-sm mb-2">
-      <div class="bg-[#fffaf0]/95 backdrop-blur-sm border-2 border-[#c5a059] rounded-2xl p-1 shadow-xl">
-        <div class="border border-[#d8bf8c] rounded-xl px-5 py-4">
-          <p class="text-[11px] text-[#7d613c] mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
-          <h2 id="nama-tamu" class="font-serif-jawa text-2xl font-bold text-[#3e2715] mb-0.5">Tamu Undangan</h2>
-          <p class="text-[11px] text-[#8c6b3b] mb-4">Anda mendapatkan undangan pernikahan</p>
-          <button type="button" onclick="bukaUndangan()" class="inline-flex items-center gap-2 bg-gradient-to-b from-[#6e4926] to-[#4a2f17] text-[#fbf6ec] text-sm font-medium px-7 py-2.5 rounded-full hover:opacity-95 transition shadow-md border border-[#d4af37]/40">
-            Buka Undangan &darr;
+    <!-- BAGIAN BAWAH: Kartu Nama Tamu Ramping & Tombol Buka -->
+    <div class="relative z-20 w-full max-w-[300px]">
+      <div class="bg-[#fffaf0]/95 backdrop-blur-sm border-2 border-[#c5a059] rounded-2xl p-[3px] shadow-xl">
+        <div class="border border-[#d8bf8c] rounded-xl px-4 py-3.5">
+          <p class="text-[10px] text-[#7d613c] mb-0.5">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+          <h2 id="nama-tamu" class="font-serif-jawa text-[22px] font-bold text-[#3e2715] leading-snug mb-0.5">Tamu Undangan</h2>
+          <p class="text-[10px] text-[#8c6b3b] mb-3">Anda mendapatkan undangan pernikahan</p>
+          <button type="button" onclick="bukaUndangan()" class="inline-flex items-center gap-1.5 bg-gradient-to-b from-[#6e4926] to-[#4a2f17] text-[#fbf6ec] text-xs font-medium px-6 py-2 rounded-full hover:opacity-95 transition shadow-md border border-[#d4af37]/40">
+            Buka Undangan &rarr;
           </button>
         </div>
       </div>
@@ -115,7 +93,7 @@
     <!-- 2. INFORMASI ACARA -->
     <section class="p-6 pt-14 text-center reveal">
       <p class="uppercase tracking-[0.2em] text-[10px] text-[#8c6b3b] mb-1">Informasi Acara</p>
-      <h3 class="font-serif-jawa text-3xl font-bold text-[#3e2715]">Waktu & Tempat</h3>
+      <h3 class="font-serif-jawa text-3xl font-bold text-[#3e2715]">Waktu &amp; Tempat</h3>
       <div class="ornament-line w-28 mx-auto my-2"></div>
       <p class="text-[#7d613c] text-xs mb-5 leading-relaxed">
         Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir memberikan doa restu.
@@ -144,7 +122,7 @@
     <!-- 4. AMPLOP DIGITAL / KADO DIGITAL & QRIS -->
     <section id="hadiah-section" class="px-6 my-12 reveal">
       <div class="text-center mb-5">
-        <h3 class="font-serif-jawa text-3xl font-bold text-[#3e2715]">Kado & Amplop Digital</h3>
+        <h3 class="font-serif-jawa text-3xl font-bold text-[#3e2715]">Kado &amp; Amplop Digital</h3>
         <div class="ornament-line w-28 mx-auto my-2"></div>
         <p class="text-xs text-[#7d613c] leading-relaxed">
           Doa restu Anda adalah hadiah terindah, namun jika ingin memberikan tanda kasih, Anda dapat melalui:
@@ -178,7 +156,7 @@
       <!-- Form Konfirmasi Hadiah -->
       <div class="bg-[#fffaf0] p-5 rounded-2xl shadow-sm border border-[#e0cda3]">
         <h4 class="font-serif-jawa text-xl font-bold text-[#3e2715] text-center">Konfirmasi Kiriman Hadiah</h4>
-        <p class="text-[11px] text-[#7d613c] text-center mb-4">Agar dapat kami catat & ucapkan terima kasih</p>
+        <p class="text-[11px] text-[#7d613c] text-center mb-4">Agar dapat kami catat &amp; ucapkan terima kasih</p>
         <form id="form-hadiah" class="space-y-3">
           <div>
             <label class="block text-xs font-medium text-[#7d613c] mb-1">Nama Pengirim</label>
@@ -212,7 +190,7 @@
     <!-- 5. RSVP & DOA UCAPAN -->
     <section id="rsvp" class="p-6 reveal">
       <div class="bg-[#fffaf0] p-6 rounded-2xl shadow-sm border border-[#e0cda3]">
-        <h3 class="font-serif-jawa text-2xl font-bold text-[#3e2715] text-center">Konfirmasi Kehadiran & Ucapan</h3>
+        <h3 class="font-serif-jawa text-2xl font-bold text-[#3e2715] text-center">Konfirmasi Kehadiran &amp; Ucapan</h3>
         <div class="ornament-line w-24 mx-auto my-2 mb-5"></div>
         <form id="form-rsvp" class="space-y-4">
           <div>
@@ -234,7 +212,7 @@
             </div>
           </div>
           <div>
-            <label class="block text-xs font-medium text-[#7d613c] mb-1">Ucapan & Doa</label>
+            <label class="block text-xs font-medium text-[#7d613c] mb-1">Ucapan &amp; Doa</label>
             <textarea id="input-pesan" rows="3" required placeholder="Tulis doa terbaik..." class="w-full bg-white border border-[#d8bf8c] rounded-lg px-3 py-2 text-sm text-[#3e2715] focus:outline-none focus:ring-2 focus:ring-[#c5a059]"></textarea>
           </div>
           <button type="submit" id="btn-submit" class="w-full bg-[#5c3d22] text-[#fbf6ec] py-2.5 rounded-lg text-sm font-medium hover:bg-[#462e19] transition">
@@ -245,7 +223,7 @@
       </div>
 
       <div class="mt-8">
-        <h4 class="text-sm font-semibold text-[#5c3d22] mb-3">Doa & Ucapan Tamu</h4>
+        <h4 class="text-sm font-semibold text-[#5c3d22] mb-3">Doa &amp; Ucapan Tamu</h4>
         <div id="list-ucapan" class="space-y-3">
           <p class="text-xs text-[#8c6b3b]">Memuat ucapan...</p>
         </div>
@@ -318,7 +296,14 @@
         const json = await res.json();
         if (json.status !== 'success') return;
         const c = json.data;
-        if (c.judul_mempelai) document.getElementById('cfg-judul').innerText = c.judul_mempelai;
+        if (c.judul_mempelai) {
+          const parts = c.judul_mempelai.split('&');
+          if (parts.length === 2) {
+            document.getElementById('cfg-judul').innerHTML = `${parts[0].trim()}<br />&amp; ${parts[1].trim()}`;
+          } else {
+            document.getElementById('cfg-judul').innerText = c.judul_mempelai;
+          }
+        }
         if (c.tanggal) document.getElementById('cfg-tanggal').innerText = c.tanggal;
         if (c.waktu) document.getElementById('cfg-waktu').innerText = c.waktu;
         if (c.lokasi) document.getElementById('cfg-lokasi').innerText = c.lokasi;
