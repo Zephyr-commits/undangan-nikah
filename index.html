@@ -8,39 +8,42 @@
 </head>
 <body class="bg-stone-50 text-stone-800 font-sans antialiased">
 
-  <!-- Cover / Hero Section -->
-  <section class="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-stone-100 to-stone-200">
-    <p class="uppercase tracking-widest text-xs text-stone-500 mb-3">The Wedding Of</p>
-    <h1 class="text-4xl font-serif font-bold text-stone-900 mb-6">Nama Kamu & Pasangan</h1>
-
-    <div class="bg-white/80 backdrop-blur border border-stone-200 rounded-xl p-6 max-w-sm w-full shadow-sm">
-      <p class="text-sm text-stone-500 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
-      <h2 id="nama-tamu" class="text-xl font-semibold text-stone-900 mb-4">Tamu Undangan</h2>
-      <a href="#rsvp" class="inline-block bg-stone-800 text-white text-sm px-6 py-2.5 rounded-full hover:bg-stone-700 transition">
-        Buka Undangan
-      </a>
+  <section id="hero-section" class="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-stone-100 to-stone-200 bg-cover bg-center relative">
+    <div id="hero-overlay" class="absolute inset-0 bg-white/75 hidden"></div>
+    <div class="relative z-10 max-w-sm w-full">
+      <p class="uppercase tracking-widest text-xs text-stone-500 mb-3">The Wedding Of</p>
+      <h1 id="cfg-judul" class="text-4xl font-serif font-bold text-stone-900 mb-6">Fikri & Pasangan</h1>
+      <div class="bg-white/90 backdrop-blur border border-stone-200 rounded-xl p-6 shadow-sm">
+        <p class="text-sm text-stone-500 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+        <h2 id="nama-tamu" class="text-xl font-semibold text-stone-900 mb-4">Tamu Undangan</h2>
+        <a href="#rsvp" class="inline-block bg-stone-800 text-white text-sm px-6 py-2.5 rounded-full hover:bg-stone-700 transition">Buka Undangan</a>
+      </div>
     </div>
   </section>
 
-  <!-- Detail Acara -->
   <section class="max-w-md mx-auto p-6 text-center my-10">
     <h3 class="text-2xl font-serif font-bold mb-2">Waktu & Tempat</h3>
-    <p class="text-stone-600 text-sm mb-4">Merupakan suatu kehormatan bagi kami apabila Anda berkenan hadir untuk memberikan doa restu.</p>
+    <p class="text-stone-600 text-sm mb-4">Merupakan suatu kehormatan bagi kami apabila Anda berkenan hadir memberikan doa restu.</p>
     <div class="bg-white p-5 rounded-xl shadow-sm border border-stone-200">
-      <p class="font-semibold">Sabtu, 12 Desember 2026</p>
-      <p class="text-sm text-stone-600 mt-1">Pukul 09.00 WIB - Selesai</p>
-      <p class="text-sm text-stone-500 mt-2">Gedung / Lokasi Resepsi Pernikahan</p>
+      <p id="cfg-tanggal" class="font-semibold">Sabtu, 12 Desember 2026</p>
+      <p id="cfg-waktu" class="text-sm text-stone-600 mt-1">Pukul 09.00 WIB - Selesai</p>
+      <p id="cfg-lokasi" class="text-sm text-stone-500 mt-2">Gedung Serbaguna, Surabaya</p>
+      <a id="cfg-maps" href="#" target="_blank" class="hidden inline-block mt-4 text-xs bg-stone-800 text-white px-4 py-2 rounded-full hover:bg-stone-700">Buka Google Maps</a>
     </div>
   </section>
 
-  <!-- Form RSVP & Ucapan -->
+  <section id="galeri-section" class="max-w-md mx-auto px-6 mb-10 hidden">
+    <h3 class="text-xl font-serif font-bold text-center mb-4">Galeri</h3>
+    <div id="galeri-grid" class="grid grid-cols-2 gap-3"></div>
+  </section>
+
   <section id="rsvp" class="max-w-md mx-auto p-6 mb-16">
     <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
       <h3 class="text-xl font-serif font-bold mb-4 text-center">Konfirmasi Kehadiran & Ucapan</h3>
       <form id="form-rsvp" class="space-y-4">
         <div>
           <label class="block text-xs font-medium text-stone-600 mb-1">Nama</label>
-          <input type="text" id="input-nama" required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-stone-600" />
+          <input type="text" id="input-nama" required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -60,29 +63,55 @@
           <label class="block text-xs font-medium text-stone-600 mb-1">Ucapan & Doa</label>
           <textarea id="input-pesan" rows="3" required placeholder="Tulis doa terbaik..." class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm"></textarea>
         </div>
-        <button type="submit" id="btn-submit" class="w-full bg-stone-800 text-white py-2.5 rounded-lg text-sm font-medium hover:bg-stone-700 transition">
-          Kirim Konfirmasi
-        </button>
+        <button type="submit" id="btn-submit" class="w-full bg-stone-800 text-white py-2.5 rounded-lg text-sm font-medium hover:bg-stone-700 transition">Kirim Konfirmasi</button>
       </form>
       <p id="status-msg" class="text-center text-xs text-emerald-600 mt-3 hidden"></p>
     </div>
 
-    <!-- Daftar Ucapan -->
     <div class="mt-8">
       <h4 class="text-sm font-semibold text-stone-700 mb-3">Doa & Ucapan Tamu</h4>
-      <div id="list-ucapan" class="space-y-3">
-        <p class="text-xs text-stone-400">Memuat ucapan...</p>
-      </div>
+      <div id="list-ucapan" class="space-y-3"><p class="text-xs text-stone-400">Memuat ucapan...</p></div>
     </div>
   </section>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbzreCeS9aD9UNkBNTRXhLJpYfoFb_IXCrnl5vBFB9Ied-nBZrvlMXGSLoF5Syw-YHpb7A/exec;
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwU98NT6qkdJ25dKAxR9qXNhpNxxPakwkNwPslSeAoS3DVd0Tax-r_rjqtlrsP7axAf/exec';
 
     const params = new URLSearchParams(window.location.search);
     const namaTamu = params.get('to') || 'Tamu Undangan';
     document.getElementById('nama-tamu').innerText = namaTamu;
     document.getElementById('input-nama').value = namaTamu !== 'Tamu Undangan' ? namaTamu : '';
+
+    async function loadConfig() {
+      try {
+        const res = await fetch(`${API_URL}?action=getConfig`);
+        const json = await res.json();
+        if (json.status !== 'success') return;
+        const c = json.data;
+        if (c.judul_mempelai) document.getElementById('cfg-judul').innerText = c.judul_mempelai;
+        if (c.tanggal) document.getElementById('cfg-tanggal').innerText = c.tanggal;
+        if (c.waktu) document.getElementById('cfg-waktu').innerText = c.waktu;
+        if (c.lokasi) document.getElementById('cfg-lokasi').innerText = c.lokasi;
+        if (c.maps_url) {
+          const mapsBtn = document.getElementById('cfg-maps');
+          mapsBtn.href = c.maps_url;
+          mapsBtn.classList.remove('hidden');
+        }
+        if (c.foto_cover) {
+          document.getElementById('hero-section').style.backgroundImage = `url('${c.foto_cover}')`;
+          document.getElementById('hero-overlay').classList.remove('hidden');
+        }
+        if (c.foto_galeri) {
+          const urls = c.foto_galeri.split(',').map(u => u.trim()).filter(Boolean);
+          if (urls.length > 0) {
+            document.getElementById('galeri-section').classList.remove('hidden');
+            document.getElementById('galeri-grid').innerHTML = urls.map(u =>
+              `<img src="${u}" class="w-full h-40 object-cover rounded-xl border border-stone-200" />`
+            ).join('');
+          }
+        }
+      } catch (e) {}
+    }
 
     async function loadUcapan() {
       try {
@@ -100,45 +129,32 @@
               <span class="text-[10px] px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">${item.Kehadiran}</span>
             </div>
             <p class="text-stone-600 text-xs">${item.Pesan}</p>
-          </div>
-        `).join('');
-      } catch (err) {
-        console.error(err);
-      }
+          </div>`).join('');
+      } catch (err) {}
     }
 
     document.getElementById('form-rsvp').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('btn-submit');
-      btn.disabled = true;
-      btn.innerText = 'Mengirim...';
-
-      const payload = {
-        action: 'addRSVP',
-        nama: document.getElementById('input-nama').value,
-        kehadiran: document.getElementById('input-kehadiran').value,
-        jumlah: document.getElementById('input-jumlah').value,
-        pesan: document.getElementById('input-pesan').value
-      };
-
-      try {
-        await fetch(API_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          body: JSON.stringify(payload)
-        });
-        document.getElementById('status-msg').innerText = 'Terima kasih! Konfirmasi dan ucapanmu sudah terkirim.';
-        document.getElementById('status-msg').classList.remove('hidden');
-        document.getElementById('input-pesan').value = '';
-        setTimeout(loadUcapan, 1500);
-      } catch (err) {
-        alert('Gagal mengirim, silakan coba lagi.');
-      } finally {
-        btn.disabled = false;
-        btn.innerText = 'Kirim Konfirmasi';
-      }
+      btn.disabled = true; btn.innerText = 'Mengirim...';
+      await fetch(API_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: 'addRSVP',
+          nama: document.getElementById('input-nama').value,
+          kehadiran: document.getElementById('input-kehadiran').value,
+          jumlah: document.getElementById('input-jumlah').value,
+          pesan: document.getElementById('input-pesan').value
+        })
+      });
+      document.getElementById('status-msg').innerText = 'Terima kasih! Konfirmasi dan ucapanmu sudah terkirim.';
+      document.getElementById('status-msg').classList.remove('hidden');
+      document.getElementById('input-pesan').value = '';
+      btn.disabled = false; btn.innerText = 'Kirim Konfirmasi';
+      setTimeout(loadUcapan, 1200);
     });
 
+    loadConfig();
     loadUcapan();
   </script>
 </body>
