@@ -78,20 +78,21 @@
       <circle cx="10" cy="10" r="2.5" fill="currentColor"/>
     </svg>
 
-    <!-- BAGIAN ATAS: Gunungan Emas + Judul & Nama Mempelai -->
-    <div class="relative z-20 w-full max-w-sm mt-1">
-      <!-- Ikon Gunungan Wayang Sederhana -->
-      <svg class="w-14 h-16 mx-auto mb-2 text-[#e0b96b] drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]" viewBox="0 0 64 72" fill="currentColor">
-        <path d="M32 2C24 18 10 34 8 54c10-2 17-2 24-2s14 0 24 2C54 34 40 18 32 2zm0 11c5 10 12 20 14 33-5-1-9-1-14-1s-9 0-14 1c2-13 9-23 14-33z"/>
-        <path d="M26 56h12v10H26z" opacity="0.85"/>
-        <circle cx="32" cy="36" r="4"/>
-      </svg>
-      <p class="uppercase tracking-[0.28em] text-[10px] text-[#f5e6c8] drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)] mb-1">The Wedding Of</p>
-      <div class="ornament-line w-28 mx-auto mb-2"></div>
-      <h1 id="cfg-judul" class="font-serif-jawa text-[34px] sm:text-4xl font-bold text-[#fff5de] leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] px-2">
-        Fikri & Pasangan
+    <!-- Ornamen Sudut Emas Jawa (4 Pojok - pakai file sudut.png) -->
+    <img src="sudut.png" alt="" class="pointer-events-none absolute top-2 left-2 w-20 h-20 z-10 object-contain drop-shadow" />
+    <img src="sudut.png" alt="" class="pointer-events-none absolute top-2 right-2 w-20 h-20 z-10 object-contain scale-x-[-1] drop-shadow" />
+    <img src="sudut.png" alt="" class="pointer-events-none absolute bottom-2 left-2 w-20 h-20 z-10 object-contain scale-y-[-1] drop-shadow" />
+    <img src="sudut.png" alt="" class="pointer-events-none absolute bottom-2 right-2 w-20 h-20 z-10 object-contain scale-[-1] drop-shadow" />
+
+    <!-- Ornamen Gunungan Emas (Tengah Atas - pakai file gunungan.png) -->
+    <div class="relative z-20 w-full max-w-sm">
+      <img src="gunungan.png" alt="Ornamen Gunungan" class="w-40 h-auto mx-auto mb-1 drop-shadow-[0_3px_8px_rgba(0,0,0,0.65)]" />
+      <p class="uppercase tracking-[0.26em] text-[10px] text-[#f5e6c8] drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)] mb-0.5">The Wedding Of</p>
+      <h1 id="cfg-judul" class="font-serif-jawa text-[28px] sm:text-3xl font-bold text-[#fff3d6] leading-[1.12] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] px-1">
+        Fikri Iqbal Zulkaisi<br />&amp; Nur Malisa
       </h1>
     </div>
+
 
     <!-- BAGIAN BAWAH: Kartu Nama Tamu & Tombol Buka -->
     <div class="relative z-20 w-full max-w-sm mb-2">
