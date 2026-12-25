@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Undangan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 p-6 font-sans">
+
+  <div class="max-w-5xl mx-auto">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-2">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-900">Dashboard Tamu Undangan</h1>
+        <p class="text-sm text-slate-500">Terhubung langsung ke Google Sheets</p>
+      </div>
+      <button onclick="loadTamu()" class="bg-slate-800 text-white text-xs px-4 py-2 rounded-lg hover:bg-slate-700 w-fit">
+        Refresh Data
+      </button>
+    </div>
+
+    <!-- Statistik -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+      <div class="bg-white p-4 rounded-xl border border-slate-200">
+        <p class="text-xs text-slate-500">Total Undangan</p>
+        <p id="stat-total" class="text-2xl font-bold mt-1">0</p>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200">
+        <p class="text-xs text-slate-500">Sudah Dikirim WA</p>
+        <p id="stat-terkirim" class="text-2xl font-bold text-blue-600 mt-1">0</p>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200">
+        <p class="text-xs text-slate-500">Konfirmasi Hadir</p>
+        <p id="stat-hadir" class="text-2xl font-bold text-emerald-600 mt-1">0</p>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200">
+        <p class="text-xs text-slate-500">Tidak Hadir</p>
+        <p id="stat-tidak" class="text-2xl font-bold text-rose-600 mt-1">0</p>
+      </div>
+    </div>
+
+    <!-- Form Tambah Tamu -->
+    <div class="bg-white p-5 rounded-xl border border-slate-200 mb-6">
+      <h2 class="text-sm font-semibold mb-3">Tambah Tamu Baru</h2>
+      <form id="form-tamu" class="flex flex-col sm:flex-row gap-3">
+        <input type="text" id="new-nama" placeholder="Nama Tamu (misal: Budi Santoso)" required class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        <input type="text" id="new-wa" placeholder="No WA (misal: 628123456789)" required class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        <button type="submit" id="btn-tambah" class="bg-emerald-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700">
+          Simpan ke Sheets
+        </button>
+      </form>
+    </div>
+
+    <!-- Tabel Daftar Tamu -->
+    <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-100 text-slate-600 text-xs uppercase">
+          <tr>
+            <th class="p-3">Nama Tamu</th>
+            <th class="p-3">No. WA</th>
+            <th class="p-3">Status WA</th>
+            <th class="p-3">RSVP</th>
+            <th class="p-3">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="table-body" class="divide-y divide-slate-200">
+          <tr><td colspan="5" class="p-4 text-center text-slate-400">Memuat data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzreCeS9aD9UNkBNTRXhLJpYfoFb_IXCrnl5vBFB9Ied-nBZrvlMXGSLoF5Syw-YHpb7A/exec';
+    const BASE_INVITE_URL = window.location.href.replace('dashboard.html', 'index.html');
+
+    async function loadTamu() {
+      const tbody = document.getElementById('table-body');
+      try {
+        const res = await fetch(`${API_URL}?action=getTamu`);
+        const json = await res.json();
+        const data = json.data || [];
+
+        document.getElementById('stat-total').innerText = data.length;
+        document.getElementById('stat-terkirim').innerText = data.filter(t => t.Status_Kirim === 'Sudah').length;
+        document.getElementById('stat-hadir').innerText = data.filter(t => t.Konfirmasi === 'Hadir').length;
+        document.getElementById('stat-tidak').innerText = data.filter(t => t.Konfirmasi === 'Tidak Hadir').length;
+
+        if (data.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400">Belum ada data tamu.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = data.map(t => {
+          const inviteLink = `${BASE_INVITE_URL}?to=${encodeURIComponent(t.Nama_Tamu)}`;
+          const waText = `Halo ${t.Nama_Tamu}, kami bermaksud mengundang Anda ke acara pernikahan kami. Silakan buka tautan undangan berikut:\n\n${inviteLink}\n\nTerima kasih atas doa restunya.`;
+          const waUrl = `https://wa.me/${t.No_WA}?text=${encodeURIComponent(waText)}`;
+
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-medium">${t.Nama_Tamu}</td>
+              <td class="p-3 text-slate-500">${t.No_WA}</td>
+              <td class="p-3">
+                <span class="text-xs px-2 py-1 rounded-full ${t.Status_Kirim === 'Sudah' ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-600'}">
+                  ${t.Status_Kirim}
+                </span>
+              </td>
+              <td class="p-3 text-xs">${t.Konfirmasi || '-'} (${t.Jumlah_Tamu || 0} org)</td>
+              <td class="p-3 flex gap-2">
+                <a href="${waUrl}" target="_blank" onclick="markSent(${t.rowIndex})" class="bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-lg hover:bg-emerald-700">
+                  Kirim WA
+                </a>
+                <button onclick="navigator.clipboard.writeText('${inviteLink}'); alert('Link disalin!')" class="border border-slate-300 text-xs px-3 py-1.5 rounded-lg hover:bg-slate-100">
+                  Salin Link
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-rose-500">Gagal memuat data. Cek URL API Apps Script.</td></tr>';
+      }
+    }
+
+    async function markSent(rowIndex) {
+      await fetch(API_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: JSON.stringify({ action: 'updateStatusKirim', rowIndex })
+      });
+      setTimeout(loadTamu, 1000);
+    }
+
+    document.getElementById('form-tamu').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-tambah');
+      btn.disabled = true;
+      btn.innerText = 'Menyimpan...';
+
+      const payload = {
+        action: 'addTamu',
+        nama: document.getElementById('new-nama').value,
+        wa: document.getElementById('new-wa').value.replace(/[^0-9]/g, '')
+      };
+
+      await fetch(API_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: JSON.stringify(payload)
+      });
+
+      document.getElementById('new-nama').value = '';
+      document.getElementById('new-wa').value = '';
+      btn.disabled = false;
+      btn.innerText = 'Simpan ke Sheets';
+      setTimeout(loadTamu, 1200);
+    });
+
+    loadTamu();
+  </script>
+</body>
+</html>
