@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Undangan Pernikahan</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     html { scroll-behavior: smooth; }
     body {
@@ -21,6 +22,12 @@
     .ornament-line {
       height: 1px;
       background: linear-gradient(90deg, transparent, #c5a059, transparent);
+    }
+    /* Cegah drag & tekan lama download gambar */
+    img {
+      -webkit-user-drag: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
     /* Animasi Cover Slide Up */
     #cover-overlay {
@@ -45,21 +52,58 @@
 </head>
 <body class="antialiased overflow-hidden selection:bg-[#c5a059]/30">
 
-  <!-- 1. COVER / PEMBUKA (PERSONALIZED) -->
-  <div id="cover-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 text-center bg-cover bg-center" style="background-image: radial-gradient(circle at top, #f7eedc, #efe0c2);">
-    <div id="hero-tint" class="absolute inset-0 bg-[#fbf6ec]/80 hidden"></div>
-    <div class="relative z-10 max-w-sm w-full">
-      <p class="uppercase tracking-[0.25em] text-[11px] text-[#8c6b3b] mb-2">The Wedding Of</p>
-      <div class="ornament-line w-24 mx-auto mb-4"></div>
-      <h1 id="cfg-judul" class="font-serif-jawa text-5xl font-bold text-[#3e2715] mb-8 leading-tight">Fikri & Pasangan</h1>
+  <!-- 1. COVER / PEMBUKA (TEMA JAWA KLASIK MIRIP CONTOH) -->
+  <div id="cover-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-between py-10 px-6 text-center bg-cover bg-center" style="background-image: radial-gradient(circle at top, #f7eedc, #efe0c2);">
+    <!-- Gradasi lembut atas & bawah saja (tengah foto 100% jernih!) -->
+    <div id="hero-tint" class="absolute inset-0 hidden" style="background: linear-gradient(to bottom, rgba(35, 22, 10, 0.72) 0%, rgba(35, 22, 10, 0.18) 28%, rgba(35, 22, 10, 0.0) 48%, rgba(35, 22, 10, 0.05) 64%, rgba(35, 22, 10, 0.78) 100%);"></div>
 
-      <div class="bg-[#fffaf0]/95 backdrop-blur border border-[#d8bf8c] rounded-2xl p-6 shadow-md">
-        <p class="text-xs text-[#7d613c] mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
-        <h2 id="nama-tamu" class="text-xl font-semibold text-[#3e2715] mb-1">Tamu Undangan</h2>
-        <p class="text-xs text-[#8c6b3b] mb-5">Anda mendapatkan undangan pernikahan</p>
-        <button type="button" onclick="bukaUndangan()" class="inline-flex items-center gap-2 bg-[#5c3d22] text-[#fbf6ec] text-sm px-7 py-2.5 rounded-full hover:bg-[#462e19] transition shadow-sm">
-          Buka Undangan
-        </button>
+    <!-- Bingkai Garis Emas Tipis -->
+    <div class="pointer-events-none absolute inset-3 z-10 border border-[#d4af37]/55 rounded-2xl"></div>
+
+    <!-- Ornamen Sudut Emas Jawa (4 Pojok) -->
+    <svg class="pointer-events-none absolute top-3 left-3 w-12 h-12 z-10 text-[#d4af37]/90" viewBox="0 0 64 64" fill="none">
+      <path d="M4 4h28M4 4v28M10 10c10 0 14 4 14 14M10 10c0 10 4 14 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="10" cy="10" r="2.5" fill="currentColor"/>
+    </svg>
+    <svg class="pointer-events-none absolute top-3 right-3 w-12 h-12 z-10 text-[#d4af37]/90 scale-x-[-1]" viewBox="0 0 64 64" fill="none">
+      <path d="M4 4h28M4 4v28M10 10c10 0 14 4 14 14M10 10c0 10 4 14 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="10" cy="10" r="2.5" fill="currentColor"/>
+    </svg>
+    <svg class="pointer-events-none absolute bottom-3 left-3 w-12 h-12 z-10 text-[#d4af37]/90 scale-y-[-1]" viewBox="0 0 64 64" fill="none">
+      <path d="M4 4h28M4 4v28M10 10c10 0 14 4 14 14M10 10c0 10 4 14 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="10" cy="10" r="2.5" fill="currentColor"/>
+    </svg>
+    <svg class="pointer-events-none absolute bottom-3 right-3 w-12 h-12 z-10 text-[#d4af37]/90 scale-[-1]" viewBox="0 0 64 64" fill="none">
+      <path d="M4 4h28M4 4v28M10 10c10 0 14 4 14 14M10 10c0 10 4 14 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="10" cy="10" r="2.5" fill="currentColor"/>
+    </svg>
+
+    <!-- BAGIAN ATAS: Gunungan Emas + Judul & Nama Mempelai -->
+    <div class="relative z-20 w-full max-w-sm mt-1">
+      <!-- Ikon Gunungan Wayang Sederhana -->
+      <svg class="w-14 h-16 mx-auto mb-2 text-[#e0b96b] drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]" viewBox="0 0 64 72" fill="currentColor">
+        <path d="M32 2C24 18 10 34 8 54c10-2 17-2 24-2s14 0 24 2C54 34 40 18 32 2zm0 11c5 10 12 20 14 33-5-1-9-1-14-1s-9 0-14 1c2-13 9-23 14-33z"/>
+        <path d="M26 56h12v10H26z" opacity="0.85"/>
+        <circle cx="32" cy="36" r="4"/>
+      </svg>
+      <p class="uppercase tracking-[0.28em] text-[10px] text-[#f5e6c8] drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)] mb-1">The Wedding Of</p>
+      <div class="ornament-line w-28 mx-auto mb-2"></div>
+      <h1 id="cfg-judul" class="font-serif-jawa text-[34px] sm:text-4xl font-bold text-[#fff5de] leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] px-2">
+        Fikri & Pasangan
+      </h1>
+    </div>
+
+    <!-- BAGIAN BAWAH: Kartu Nama Tamu & Tombol Buka -->
+    <div class="relative z-20 w-full max-w-sm mb-2">
+      <div class="bg-[#fffaf0]/95 backdrop-blur-sm border-2 border-[#c5a059] rounded-2xl p-1 shadow-xl">
+        <div class="border border-[#d8bf8c] rounded-xl px-5 py-4">
+          <p class="text-[11px] text-[#7d613c] mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+          <h2 id="nama-tamu" class="font-serif-jawa text-2xl font-bold text-[#3e2715] mb-0.5">Tamu Undangan</h2>
+          <p class="text-[11px] text-[#8c6b3b] mb-4">Anda mendapatkan undangan pernikahan</p>
+          <button type="button" onclick="bukaUndangan()" class="inline-flex items-center gap-2 bg-gradient-to-b from-[#6e4926] to-[#4a2f17] text-[#fbf6ec] text-sm font-medium px-7 py-2.5 rounded-full hover:opacity-95 transition shadow-md border border-[#d4af37]/40">
+            Buka Undangan &darr;
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -294,7 +338,7 @@
               const isFeatured = idx === 0;
               return `
                 <button type="button" onclick="openLightbox('${u.replace(/'/g, "\\'")}')" class="group relative overflow-hidden rounded-xl border border-[#d8bf8c] shadow-sm focus:outline-none ${isFeatured ? 'col-span-2 aspect-[4/3]' : 'aspect-square'}">
-                  <img src="${u}" loading="lazy" alt="Foto galeri ${idx + 1}" class="w-full h-full object-cover transition duration-300 group-hover:scale-105" />
+                  <img src="${u}" loading="lazy" alt="Foto galeri ${idx + 1}" class="w-full h-full object-cover pointer-events-none transition duration-300 group-hover:scale-105" />
                   <span class="absolute bottom-2 right-2 bg-[#3e2715]/65 text-[#fbf6ec] text-[10px] px-2 py-0.5 rounded-full opacity-0 group-hover:opacity-100 transition">
                     Perbesar
                   </span>
