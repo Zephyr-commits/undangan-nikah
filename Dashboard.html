@@ -3,499 +3,237 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Undangan</title>
+  <title>Dashboard Undangan Nikah</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans min-h-screen">
+<body class="bg-stone-100 text-stone-800 min-h-screen font-sans">
+  <div class="max-w-3xl mx-auto p-4 sm:p-6">
+    <header class="mb-6">
+      <h1 class="text-2xl font-bold text-stone-900">Dashboard Undangan Nikah</h1>
+      <p class="text-sm text-stone-600">Fikri Iqbal Zulkaisi &amp; Nur Malisa</p>
+    </header>
 
-  <!-- HALAMAN LOGIN -->
-  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
-    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 max-w-sm w-full">
-      <h1 class="text-xl font-bold text-slate-900 mb-1">Login Dashboard</h1>
-      <p class="text-xs text-slate-500 mb-6">Masuk sebagai Admin atau Viewer</p>
-      <form id="form-login" class="space-y-4">
+    <!-- Status Notifikasi -->
+    <div id="toast" class="hidden mb-4 px-4 py-3 rounded-lg text-sm font-medium"></div>
+
+    <!-- Form Pengaturan / Config -->
+    <section class="bg-white rounded-2xl shadow-sm p-5 sm:p-6 mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold">Pengaturan Undangan (Config)</h2>
+        <button type="button" onclick="loadConfig()" class="text-xs px-3 py-1.5 rounded-lg bg-stone-200 hover:bg-stone-300 font-medium transition">
+          Muat Ulang
+        </button>
+      </div>
+
+      <form id="config-form" class="space-y-4">
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Username</label>
-          <input type="text" id="login-user" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-800" />
+          <label class="block text-xs font-medium mb-1">Judul Mempelai</label>
+          <input type="text" id="cfg-judul-mempelai" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
         </div>
+
+        <!-- Data Orang Tua & Foto Profil Mempelai -->
+        <div class="p-4 bg-stone-50 border border-stone-200 rounded-xl space-y-4">
+          <p class="text-xs font-semibold text-stone-700">Data Orang Tua &amp; Foto Profil Mempelai</p>
+
+          <!-- Mempelai Pria -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-stone-200">
+            <div>
+              <label class="block text-xs font-medium mb-1">Nama Ayah Mempelai Pria</label>
+              <input type="text" id="cfg-ayah-pria" placeholder="Contoh: Bpk. H. Ahmad" class="w-full border border-stone-300 bg-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Nama Ibu Mempelai Pria</label>
+              <input type="text" id="cfg-ibu-pria" placeholder="Contoh: Ibu Hj. Siti" class="w-full border border-stone-300 bg-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+            <div class="sm:col-span-2 flex items-center gap-3">
+              <img id="preview-foto-pria" src="" alt="Preview Pria" class="hidden w-12 h-14 rounded-t-full rounded-b-md object-cover border border-amber-500 bg-stone-200 shrink-0" />
+              <div class="w-full">
+                <label class="block text-xs font-medium mb-1">URL Foto Mempelai Pria</label>
+                <input type="url" id="cfg-foto-pria" oninput="updatePreview('cfg-foto-pria', 'preview-foto-pria')" placeholder="https://.../foto-fikri.jpg" class="w-full border border-stone-300 bg-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Mempelai Wanita -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium mb-1">Nama Ayah Mempelai Wanita</label>
+              <input type="text" id="cfg-ayah-wanita" placeholder="Contoh: Bpk. Budi" class="w-full border border-stone-300 bg-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Nama Ibu Mempelai Wanita</label>
+              <input type="text" id="cfg-ibu-wanita" placeholder="Contoh: Ibu Ani" class="w-full border border-stone-300 bg-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+            <div class="sm:col-span-2 flex items-center gap-3">
+              <img id="preview-foto-wanita" src="" alt="Preview Wanita" class="hidden w-12 h-14 rounded-t-full rounded-b-md object-cover border border-amber-500 bg-stone-200 shrink-0" />
+              <div class="w-full">
+                <label class="block text-xs font-medium mb-1">URL Foto Mempelai Wanita</label>
+                <input type="url" id="cfg-foto-wanita" oninput="updatePreview('cfg-foto-wanita', 'preview-foto-wanita')" placeholder="https://.../foto-malisa.jpg" class="w-full border border-stone-300 bg-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium mb-1">Tanggal (Teks Biasa)</label>
+            <input type="text" id="cfg-tanggal" placeholder="Minggu, 4 April 2027" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1">Waktu</label>
+            <input type="text" id="cfg-waktu" placeholder="Pukul 09.00 - 18.00 WIB" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+        </div>
+
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Password</label>
-          <input type="password" id="login-pass" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-800" />
+          <label class="block text-xs font-medium mb-1">Lokasi</label>
+          <input type="text" id="cfg-lokasi" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
         </div>
-        <p id="login-error" class="text-xs text-rose-600 hidden"></p>
-        <button type="submit" id="btn-login" class="w-full bg-slate-900 text-white py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 transition">
-          Masuk
+
+        <div>
+          <label class="block text-xs font-medium mb-1">Link Google Maps</label>
+          <input type="url" id="cfg-maps-url" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium mb-1">URL Foto Cover</label>
+          <input type="url" id="cfg-foto-cover" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium mb-1">URL Foto Galeri (Pisahkan dengan koma)</label>
+          <textarea id="cfg-foto-galeri" rows="2" placeholder="https://.../1.jpg, https://.../2.jpg" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-medium mb-1">Nama Bank</label>
+            <input type="text" id="cfg-bank-nama" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1">Nomor Rekening</label>
+            <input type="text" id="cfg-bank-norek" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1">Atas Nama</label>
+            <input type="text" id="cfg-bank-atas-nama" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium mb-1">URL QRIS (Opsional)</label>
+          <input type="text" id="cfg-qris-url" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+
+        <button type="submit" id="btn-save" class="w-full py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-semibold text-sm transition">
+          Simpan Pengaturan
         </button>
       </form>
-    </div>
-  </div>
+    </section>
 
-  <!-- HALAMAN UTAMA DASHBOARD -->
-  <div id="app-screen" class="hidden p-4 sm:p-6 max-w-5xl mx-auto">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-3">
-      <div>
-        <div class="flex items-center gap-2">
-          <h1 class="text-2xl font-bold text-slate-900">Dashboard Undangan</h1>
-          <span id="role-badge" class="text-[11px] font-semibold uppercase px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700"></span>
-        </div>
-        <p class="text-xs text-slate-500 mt-0.5">Terhubung aman ke Google Sheets via Session Token</p>
-      </div>
-      <div class="flex gap-2">
-        <button onclick="refreshAll()" class="bg-white border border-slate-300 text-slate-700 text-xs px-3 py-2 rounded-lg hover:bg-slate-100">Refresh</button>
-        <button onclick="logout()" class="bg-rose-50 text-rose-600 border border-rose-200 text-xs px-3 py-2 rounded-lg hover:bg-rose-100">Keluar</button>
-      </div>
-    </div>
-
-    <!-- Tabs -->
-    <div class="flex gap-2 border-b border-slate-200 mb-6 overflow-x-auto">
-      <button onclick="switchTab('tamu')" id="tab-tamu" class="whitespace-nowrap px-4 py-2 text-sm font-medium border-b-2 border-slate-900 text-slate-900">Daftar Tamu & WA</button>
-      <button onclick="switchTab('editor')" id="tab-editor" class="hidden whitespace-nowrap px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800">Editor Undangan</button>
-      <button onclick="switchTab('hadiah')" id="tab-hadiah" class="hidden whitespace-nowrap px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800">Rekap Hadiah</button>
-    </div>
-
-    <!-- TAB 1: DAFTAR TAMU -->
-    <div id="view-tamu">
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-        <div class="bg-white p-4 rounded-xl border border-slate-200"><p class="text-xs text-slate-500">Total Undangan</p><p id="stat-total" class="text-2xl font-bold mt-1">0</p></div>
-        <div class="bg-white p-4 rounded-xl border border-slate-200"><p class="text-xs text-slate-500">Sudah Dikirim WA</p><p id="stat-terkirim" class="text-2xl font-bold text-blue-600 mt-1">0</p></div>
-        <div class="bg-white p-4 rounded-xl border border-slate-200"><p class="text-xs text-slate-500">Konfirmasi Hadir</p><p id="stat-hadir" class="text-2xl font-bold text-emerald-600 mt-1">0</p></div>
-        <div class="bg-white p-4 rounded-xl border border-slate-200"><p class="text-xs text-slate-500">Tidak Hadir</p><p id="stat-tidak" class="text-2xl font-bold text-rose-600 mt-1">0</p></div>
-      </div>
-
-      <div id="admin-add-tamu" class="hidden bg-white p-5 rounded-xl border border-slate-200 mb-6">
-        <h2 class="text-sm font-semibold mb-3">Tambah Tamu Baru</h2>
-        <form id="form-tamu" class="flex flex-col sm:flex-row gap-3">
-          <input type="text" id="new-nama" placeholder="Nama Tamu" required class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-          <input type="text" id="new-wa" placeholder="No WA (misal: 628123456789)" required class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-          <button type="submit" id="btn-tambah" class="bg-emerald-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700">Simpan</button>
-        </form>
-      </div>
-
-      <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
-        <table class="w-full text-left text-sm">
-          <thead class="bg-slate-100 text-slate-600 text-xs uppercase">
-            <tr>
-              <th class="p-3">Nama Tamu</th>
-              <th class="p-3">No. WA</th>
-              <th class="p-3">Status WA</th>
-              <th class="p-3">RSVP</th>
-              <th class="p-3">Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="table-body" class="divide-y divide-slate-200">
-            <tr><td colspan="5" class="p-4 text-center text-slate-400">Memuat data...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- TAB 2: EDITOR UNDANGAN (Admin Only) -->
-    <div id="view-editor" class="hidden">
-      <div class="bg-white p-6 rounded-xl border border-slate-200">
-        <h2 class="text-base font-bold text-slate-900 mb-1">Edit Konten Undangan</h2>
-        <p class="text-xs text-slate-500 mb-5">Semua perubahan langsung tersimpan ke Google Sheets dan otomatis tampil di halaman undangan.</p>
-        <form id="form-config" class="space-y-4">
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Judul / Nama Mempelai</label>
-              <input type="text" id="cfg-judul_mempelai" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Acara</label>
-              <input type="date" id="cfg-tanggal" oninput="updateDatePreview()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-              <p id="preview-tanggal" class="text-[11px] text-slate-500 mt-1"></p>
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Waktu Acara</label>
-              <div class="flex items-center gap-2">
-                <input type="time" id="cfg-waktu-mulai" oninput="updateTimePreview()" class="flex-1 border border-slate-300 rounded-lg px-2 py-2 text-sm" />
-                <span class="text-xs text-slate-400">s/d</span>
-                <input type="time" id="cfg-waktu-selesai" oninput="updateTimePreview()" class="flex-1 border border-slate-300 rounded-lg px-2 py-2 text-sm" />
-                <select id="cfg-zona" onchange="updateTimePreview()" class="border border-slate-300 rounded-lg px-2 py-2 text-sm bg-white">
-                  <option value="WIB">WIB</option>
-                  <option value="WITA">WITA</option>
-                  <option value="WIT">WIT</option>
-                </select>
-              </div>
-              <p id="preview-waktu" class="text-[11px] text-slate-500 mt-1">Kosongkan jam selesai untuk menampilkan "- Selesai"</p>
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Link Google Maps</label>
-              <input type="url" id="cfg-maps_url" placeholder="https://maps.google.com/..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Alamat / Lokasi Acara</label>
-            <input type="text" id="cfg-lokasi" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">URL Foto Cover (Link langsung gambar)</label>
-            <input type="url" id="cfg-foto_cover" oninput="previewCover()" placeholder="https://..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <img id="preview-cover-img" src="" alt="Preview Cover" class="mt-2 h-36 rounded-lg object-cover border border-slate-200 hidden" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">URL Foto Galeri (pisahkan dengan tanda koma)</label>
-            <textarea id="cfg-foto_galeri" rows="2" placeholder="https://img1.jpg, https://img2.jpg" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"></textarea>
-          </div>
-
-          <hr class="border-slate-200 my-2" />
-          <h3 class="text-sm font-bold text-slate-800">Amplop Digital (Transfer Bank & QRIS)</h3>
-          <div class="grid sm:grid-cols-3 gap-4">
-            <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Nama Bank</label>
-              <input type="text" id="cfg-bank_nama" placeholder="BCA / Mandiri / BRI" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Nomor Rekening</label>
-              <input type="text" id="cfg-bank_norek" placeholder="1234567890" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Atas Nama</label>
-              <input type="text" id="cfg-bank_atas_nama" placeholder="Nama pemilik rekening" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">URL Gambar QRIS</label>
-            <input type="url" id="cfg-qris_url" oninput="previewQRIS()" placeholder="https://..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <img id="preview-qris-img" src="" alt="Preview QRIS" class="mt-2 h-36 rounded-lg object-contain border border-slate-200 bg-white p-1 hidden" />
-          </div>
-
-          <div class="flex items-center gap-3 pt-2">
-            <button type="submit" id="btn-save-cfg" class="bg-slate-900 text-white px-6 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800">Simpan Perubahan Undangan</button>
-            <span id="cfg-status" class="text-xs text-emerald-600 hidden">Tersimpan!</span>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <!-- TAB 3: REKAP HADIAH (Admin Only) -->
-    <div id="view-hadiah" class="hidden">
-      <div class="grid grid-cols-2 gap-3 mb-6">
-        <div class="bg-white p-4 rounded-xl border border-slate-200">
-          <p class="text-xs text-slate-500">Total Pengirim</p>
-          <p id="stat-hadiah-count" class="text-2xl font-bold mt-1">0</p>
-        </div>
-        <div class="bg-white p-4 rounded-xl border border-slate-200">
-          <p class="text-xs text-slate-500">Total Nominal Tercatat</p>
-          <p id="stat-hadiah-total" class="text-2xl font-bold text-emerald-600 mt-1">Rp 0</p>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
-        <table class="w-full text-left text-sm">
-          <thead class="bg-slate-100 text-slate-600 text-xs uppercase">
-            <tr>
-              <th class="p-3">Waktu</th>
-              <th class="p-3">Nama Pengirim</th>
-              <th class="p-3">Metode</th>
-              <th class="p-3">Nominal</th>
-              <th class="p-3">Catatan</th>
-            </tr>
-          </thead>
-          <tbody id="table-hadiah-body" class="divide-y divide-slate-200">
-            <tr><td colspan="5" class="p-4 text-center text-slate-400">Memuat data hadiah...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+    <p class="text-xs text-stone-500 text-center">
+      Data tersimpan langsung ke Google Sheets (sheet Config).
+    </p>
   </div>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzreCeS9aD9UNkBNTRXhLJpYfoFb_IXCrnl5vBFB9Ied-nBZrvlMXGSLoF5Syw-YHpb7A/exec';
-    const BASE_INVITE_URL = 'https://zephyr-commits.github.io/undangan-nikah/';
 
-    let sessionToken = localStorage.getItem('inv_token') || '';
-    let userRole = localStorage.getItem('inv_role') || '';
-
-    const BULAN_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-    const HARI_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-
-    function formatTanggalIndo(isoDate) {
-      if (!isoDate) return '';
-      const [y, m, d] = isoDate.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
-      return `${HARI_ID[dt.getDay()]}, ${d} ${BULAN_ID[m - 1]} ${y}`;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'mb-4 px-4 py-3 rounded-lg text-sm font-medium ' +
+        (isError ? 'bg-red-100 text-red-800 border border-red-200' : 'bg-emerald-100 text-emerald-800 border border-emerald-200');
+      setTimeout(() => el.classList.add('hidden'), 4000);
     }
 
-    function parseTanggalIndoToISO(str) {
-      if (!str) return '';
-      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
-      const match = str.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
-      if (!match) return '';
-      const d = String(match[1]).padStart(2, '0');
-      const mIdx = BULAN_ID.findIndex(b => b.toLowerCase() === match[2].toLowerCase());
-      if (mIdx === -1) return '';
-      const m = String(mIdx + 1).padStart(2, '0');
-      return `${match[3]}-${m}-${d}`;
-    }
-
-    function updateDatePreview() {
-      const val = document.getElementById('cfg-tanggal').value;
-      document.getElementById('preview-tanggal').innerText = val ? 'Tampilan: ' + formatTanggalIndo(val) : '';
-    }
-
-    function formatWaktuIndo() {
-      const mulai = document.getElementById('cfg-waktu-mulai').value.replace(':', '.');
-      const selesai = document.getElementById('cfg-waktu-selesai').value.replace(':', '.');
-      const zona = document.getElementById('cfg-zona').value || 'WIB';
-      if (!mulai) return '';
-      if (!selesai) return `Pukul ${mulai} ${zona} - Selesai`;
-      return `Pukul ${mulai} - ${selesai} ${zona}`;
-    }
-
-    function parseWaktuIndo(str) {
-      if (!str) return;
-      const times = str.match(/\d{2}[:.]\d{2}/g) || [];
-      if (times[0]) document.getElementById('cfg-waktu-mulai').value = times[0].replace('.', ':');
-      if (times[1]) document.getElementById('cfg-waktu-selesai').value = times[1].replace('.', ':');
-      if (/WITA/i.test(str)) document.getElementById('cfg-zona').value = 'WITA';
-      else if (/WIT/i.test(str)) document.getElementById('cfg-zona').value = 'WIT';
-      else document.getElementById('cfg-zona').value = 'WIB';
-      updateTimePreview();
-    }
-
-    function updateTimePreview() {
-      const hasil = formatWaktuIndo();
-      document.getElementById('preview-waktu').innerText = hasil
-        ? 'Tampilan: ' + hasil
-        : 'Kosongkan jam selesai untuk menampilkan "- Selesai"';
-    }
-
-    function showApp() {
-      document.getElementById('login-screen').classList.add('hidden');
-      document.getElementById('app-screen').classList.remove('hidden');
-      document.getElementById('role-badge').innerText = userRole;
-      const isAdmin = userRole === 'admin';
-      document.getElementById('tab-editor').classList.toggle('hidden', !isAdmin);
-      document.getElementById('tab-hadiah').classList.toggle('hidden', !isAdmin);
-      document.getElementById('admin-add-tamu').classList.toggle('hidden', !isAdmin);
-      refreshAll();
-    }
-
-    function refreshAll() {
-      loadTamu();
-      if (userRole === 'admin') {
-        loadConfig();
-        loadHadiah();
+    function updatePreview(inputId, imgId) {
+      const url = document.getElementById(inputId).value.trim();
+      const img = document.getElementById(imgId);
+      if (url) {
+        img.src = url;
+        img.classList.remove('hidden');
+      } else {
+        img.src = '';
+        img.classList.add('hidden');
       }
     }
-
-    function logout() {
-      fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'logout', token: sessionToken })
-      }).catch(() => {});
-      localStorage.removeItem('inv_token');
-      localStorage.removeItem('inv_role');
-      sessionToken = '';
-      userRole = '';
-      document.getElementById('app-screen').classList.add('hidden');
-      document.getElementById('login-screen').classList.remove('hidden');
-    }
-
-    function switchTab(tab) {
-      ['tamu', 'editor', 'hadiah'].forEach(t => {
-        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
-        document.getElementById('tab-' + t).className = t === tab
-          ? 'whitespace-nowrap px-4 py-2 text-sm font-medium border-b-2 border-slate-900 text-slate-900'
-          : 'whitespace-nowrap px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800';
-      });
-    }
-
-    document.getElementById('form-login').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById('btn-login');
-      const errEl = document.getElementById('login-error');
-      btn.disabled = true; btn.innerText = 'Memeriksa...'; errEl.classList.add('hidden');
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'login',
-            username: document.getElementById('login-user').value.trim(),
-            password: document.getElementById('login-pass').value
-          })
-        });
-        const json = await res.json();
-        if (json.status === 'success') {
-          sessionToken = json.token; userRole = json.role;
-          localStorage.setItem('inv_token', sessionToken);
-          localStorage.setItem('inv_role', userRole);
-          showApp();
-        } else {
-          errEl.innerText = json.message || 'Login gagal';
-          errEl.classList.remove('hidden');
-        }
-      } catch (err) {
-        errEl.innerText = 'Gagal terhubung ke server.';
-        errEl.classList.remove('hidden');
-      } finally {
-        btn.disabled = false; btn.innerText = 'Masuk';
-      }
-    });
-
-    async function loadTamu() {
-      const tbody = document.getElementById('table-body');
-      try {
-        const res = await fetch(`${API_URL}?action=getTamu&token=${encodeURIComponent(sessionToken)}`);
-        const json = await res.json();
-        if (json.status !== 'success') { logout(); return; }
-        const data = json.data || [];
-        document.getElementById('stat-total').innerText = data.length;
-        document.getElementById('stat-terkirim').innerText = data.filter(t => t.Status_Kirim === 'Sudah').length;
-        document.getElementById('stat-hadir').innerText = data.filter(t => t.Konfirmasi === 'Hadir').length;
-        document.getElementById('stat-tidak').innerText = data.filter(t => t.Konfirmasi === 'Tidak Hadir').length;
-        if (data.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400">Belum ada data tamu.</td></tr>';
-          return;
-        }
-        const isAdmin = userRole === 'admin';
-        tbody.innerHTML = data.map(t => {
-          const inviteLink = `${BASE_INVITE_URL}?to=${encodeURIComponent(t.Nama_Tamu)}`;
-          const waText = `Halo ${t.Nama_Tamu}, kami mengundang Anda ke acara pernikahan kami. Silakan buka tautan undangan berikut:\n\n${inviteLink}\n\nTerima kasih.`;
-          const waUrl = `https://wa.me/${t.No_WA}?text=${encodeURIComponent(waText)}`;
-          return `
-            <tr class="hover:bg-slate-50">
-              <td class="p-3 font-medium">${t.Nama_Tamu}</td>
-              <td class="p-3 text-slate-500">${t.No_WA}</td>
-              <td class="p-3"><span class="text-xs px-2 py-1 rounded-full ${t.Status_Kirim === 'Sudah' ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-600'}">${t.Status_Kirim}</span></td>
-              <td class="p-3 text-xs">${t.Konfirmasi || '-'} (${t.Jumlah_Tamu || 0} org)</td>
-              <td class="p-3 flex flex-wrap gap-1.5">
-                <a href="${waUrl}" target="_blank" onclick="markSent(${t.rowIndex})" class="bg-emerald-600 text-white text-xs px-2.5 py-1.5 rounded-lg hover:bg-emerald-700">Kirim WA</a>
-                <button onclick="navigator.clipboard.writeText('${inviteLink}'); alert('Link disalin!')" class="border border-slate-300 text-xs px-2.5 py-1.5 rounded-lg hover:bg-slate-100">Salin</button>
-                ${isAdmin ? `<button onclick="deleteTamu(${t.rowIndex})" class="text-rose-600 border border-rose-200 text-xs px-2.5 py-1.5 rounded-lg hover:bg-rose-50">Hapus</button>` : ''}
-              </td>
-            </tr>`;
-        }).join('');
-      } catch (err) {
-        tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-rose-500">Gagal memuat data.</td></tr>';
-      }
-    }
-
-    async function loadHadiah() {
-      const tbody = document.getElementById('table-hadiah-body');
-      try {
-        const res = await fetch(`${API_URL}?action=getHadiah&token=${encodeURIComponent(sessionToken)}`);
-        const json = await res.json();
-        if (json.status !== 'success') return;
-        const data = json.data || [];
-        document.getElementById('stat-hadiah-count').innerText = data.length;
-        const total = data.reduce((sum, item) => sum + (Number(item.Nominal) || 0), 0);
-        document.getElementById('stat-hadiah-total').innerText = 'Rp ' + total.toLocaleString('id-ID');
-        if (data.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400">Belum ada konfirmasi hadiah.</td></tr>';
-          return;
-        }
-        tbody.innerHTML = data.map(h => `
-          <tr class="hover:bg-slate-50">
-            <td class="p-3 text-xs text-slate-500">${h.Timestamp || '-'}</td>
-            <td class="p-3 font-medium">${h.Nama || '-'}</td>
-            <td class="p-3 text-xs"><span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${h.Metode || '-'}</span></td>
-            <td class="p-3 font-medium text-emerald-700">Rp ${(Number(h.Nominal) || 0).toLocaleString('id-ID')}</td>
-            <td class="p-3 text-xs text-slate-600">${h.Catatan || '-'}</td>
-          </tr>`).join('');
-      } catch (err) {
-        tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-rose-500">Gagal memuat data hadiah.</td></tr>';
-      }
-    }
-
-    async function markSent(rowIndex) {
-      await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'updateStatusKirim', token: sessionToken, rowIndex })
-      });
-      setTimeout(loadTamu, 800);
-    }
-
-    async function deleteTamu(rowIndex) {
-      if (!confirm('Yakin hapus tamu ini?')) return;
-      await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'deleteTamu', token: sessionToken, rowIndex })
-      });
-      loadTamu();
-    }
-
-    document.getElementById('form-tamu').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById('btn-tambah'); btn.disabled = true;
-      await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'addTamu', token: sessionToken,
-          nama: document.getElementById('new-nama').value,
-          wa: document.getElementById('new-wa').value.replace(/[^0-9]/g, '')
-        })
-      });
-      document.getElementById('new-nama').value = '';
-      document.getElementById('new-wa').value = '';
-      btn.disabled = false; loadTamu();
-    });
 
     async function loadConfig() {
-      const res = await fetch(`${API_URL}?action=getConfig`);
-      const json = await res.json();
-      if (json.status === 'success') {
-        const c = json.data;
-        ['judul_mempelai', 'tanggal', 'lokasi', 'maps_url', 'foto_cover', 'foto_galeri', 'bank_nama', 'bank_norek', 'bank_atas_nama', 'qris_url'].forEach(k => {
-          const el = document.getElementById('cfg-' + k);
-          if (el) el.value = (k === 'tanggal') ? parseTanggalIndoToISO(c[k]) : (c[k] || '');
-        });
-        previewCover();
-        previewQRIS();
-        updateDatePreview();
-        parseWaktuIndo(c.waktu || '');
+      try {
+        const res = await fetch(`${API_URL}?action=getConfig&_t=${Date.now()}`, { cache: 'no-store' });
+        const json = await res.json();
+        const c = json.data || json;
+
+        document.getElementById('cfg-judul-mempelai').value = c.judul_mempelai || '';
+        document.getElementById('cfg-ayah-pria').value = c.ayah_pria || '';
+        document.getElementById('cfg-ibu-pria').value = c.ibu_pria || '';
+        document.getElementById('cfg-ayah-wanita').value = c.ayah_wanita || '';
+        document.getElementById('cfg-ibu-wanita').value = c.ibu_wanita || '';
+        document.getElementById('cfg-foto-pria').value = c.foto_pria || '';
+        document.getElementById('cfg-foto-wanita').value = c.foto_wanita || '';
+        document.getElementById('cfg-tanggal').value = c.tanggal || '';
+        document.getElementById('cfg-waktu').value = c.waktu || '';
+        document.getElementById('cfg-lokasi').value = c.lokasi || '';
+        document.getElementById('cfg-maps-url').value = c.maps_url || '';
+        document.getElementById('cfg-foto-cover').value = c.foto_cover || '';
+        document.getElementById('cfg-foto-galeri').value = c.foto_galeri || '';
+        document.getElementById('cfg-bank-nama').value = c.bank_nama || '';
+        document.getElementById('cfg-bank-norek').value = c.bank_norek || '';
+        document.getElementById('cfg-bank-atas-nama').value = c.bank_atas_nama || '';
+        document.getElementById('cfg-qris-url').value = c.qris_url || '';
+
+        updatePreview('cfg-foto-pria', 'preview-foto-pria');
+        updatePreview('cfg-foto-wanita', 'preview-foto-wanita');
+      } catch (err) {
+        showToast('Gagal memuat config: ' + err.message, true);
       }
     }
 
-    function previewCover() {
-      const url = document.getElementById('cfg-foto_cover').value.trim();
-      const img = document.getElementById('preview-cover-img');
-      if (url) { img.src = url; img.classList.remove('hidden'); } else { img.classList.add('hidden'); }
-    }
-
-    function previewQRIS() {
-      const url = document.getElementById('cfg-qris_url').value.trim();
-      const img = document.getElementById('preview-qris-img');
-      if (url) { img.src = url; img.classList.remove('hidden'); } else { img.classList.add('hidden'); }
-    }
-
-    document.getElementById('form-config').addEventListener('submit', async (e) => {
+    document.getElementById('config-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const btn = document.getElementById('btn-save-cfg');
-      const status = document.getElementById('cfg-status');
-      btn.disabled = true; btn.innerText = 'Menyimpan...';
-      const config = {};
-      ['judul_mempelai', 'tanggal', 'waktu', 'lokasi', 'maps_url', 'foto_cover', 'foto_galeri', 'bank_nama', 'bank_norek', 'bank_atas_nama', 'qris_url'].forEach(k => {
-        if (k === 'tanggal') {
-          config[k] = formatTanggalIndo(document.getElementById('cfg-tanggal').value);
-        } else if (k === 'waktu') {
-          config[k] = formatWaktuIndo();
-        } else {
-          config[k] = document.getElementById('cfg-' + k).value.trim();
-        }
-      });
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'saveConfig', token: sessionToken, config })
-      });
-      const json = await res.json();
-      btn.disabled = false; btn.innerText = 'Simpan Perubahan Undangan';
-      if (json.status === 'success') {
-        status.classList.remove('hidden');
-        setTimeout(() => status.classList.add('hidden'), 3000);
-      } else {
-        alert(json.message || 'Gagal menyimpan');
+      const btn = document.getElementById('btn-save');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      const payload = {
+        action: 'saveConfig',
+        judul_mempelai: document.getElementById('cfg-judul-mempelai').value.trim(),
+        ayah_pria: document.getElementById('cfg-ayah-pria').value.trim(),
+        ibu_pria: document.getElementById('cfg-ibu-pria').value.trim(),
+        ayah_wanita: document.getElementById('cfg-ayah-wanita').value.trim(),
+        ibu_wanita: document.getElementById('cfg-ibu-wanita').value.trim(),
+        foto_pria: document.getElementById('cfg-foto-pria').value.trim(),
+        foto_wanita: document.getElementById('cfg-foto-wanita').value.trim(),
+        tanggal: document.getElementById('cfg-tanggal').value.trim(),
+        waktu: document.getElementById('cfg-waktu').value.trim(),
+        lokasi: document.getElementById('cfg-lokasi').value.trim(),
+        maps_url: document.getElementById('cfg-maps-url').value.trim(),
+        foto_cover: document.getElementById('cfg-foto-cover').value.trim(),
+        foto_galeri: document.getElementById('cfg-foto-galeri').value.trim(),
+        bank_nama: document.getElementById('cfg-bank-nama').value.trim(),
+        bank_norek: document.getElementById('cfg-bank-norek').value.trim(),
+        bank_atas_nama: document.getElementById('cfg-bank-atas-nama').value.trim(),
+        qris_url: document.getElementById('cfg-qris-url').value.trim()
+      };
+
+      try {
+        await fetch(API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        showToast('Pengaturan berhasil dikirim! Silakan cek sheet Config atau klik Muat Ulang.');
+      } catch (err) {
+        showToast('Gagal menyimpan: ' + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Pengaturan';
       }
     });
 
-    if (sessionToken && userRole) showApp();
+    loadConfig();
   </script>
 </body>
 </html>
