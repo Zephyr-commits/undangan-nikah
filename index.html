@@ -114,8 +114,12 @@
       <div class="ornament-line w-28 mx-auto my-2.5 mb-5"></div>
 
       <div class="grid grid-cols-1 gap-4">
+        <!-- Kartu Mempelai Pria -->
         <div class="jawa-card rounded-2xl p-1">
-          <div class="border border-[#d8bf8c] rounded-xl p-5">
+          <div class="border border-[#d8bf8c] rounded-xl p-5 flex flex-col items-center">
+            <div id="wrap-foto-pria" class="hidden w-28 h-36 mb-3 rounded-t-full rounded-b-xl overflow-hidden border-2 border-[#c5a059] shadow-md bg-[#efe0c2]">
+              <img id="cfg-foto-pria-img" src="" alt="Foto Fikri" class="w-full h-full object-cover" />
+            </div>
             <p class="text-[10px] uppercase tracking-[0.2em] text-[#8c6b3b] mb-1">Mempelai Pria</p>
             <h3 id="cfg-pria" class="font-serif-jawa text-2xl font-bold text-[#3e2715]">Fikri Iqbal Zulkaisi</h3>
             <p id="cfg-ortu-pria" class="text-xs text-[#7d613c] mt-1.5">Putra dari Bapak &hellip; &amp; Ibu &hellip;</p>
@@ -124,8 +128,12 @@
 
         <div class="font-serif-jawa italic text-3xl text-[#b68b3e] leading-none">&amp;</div>
 
+        <!-- Kartu Mempelai Wanita -->
         <div class="jawa-card rounded-2xl p-1">
-          <div class="border border-[#d8bf8c] rounded-xl p-5">
+          <div class="border border-[#d8bf8c] rounded-xl p-5 flex flex-col items-center">
+            <div id="wrap-foto-wanita" class="hidden w-28 h-36 mb-3 rounded-t-full rounded-b-xl overflow-hidden border-2 border-[#c5a059] shadow-md bg-[#efe0c2]">
+              <img id="cfg-foto-wanita-img" src="" alt="Foto Malisa" class="w-full h-full object-cover" />
+            </div>
             <p class="text-[10px] uppercase tracking-[0.2em] text-[#8c6b3b] mb-1">Mempelai Wanita</p>
             <h3 id="cfg-wanita" class="font-serif-jawa text-2xl font-bold text-[#3e2715]">Nur Malisa</h3>
             <p id="cfg-ortu-wanita" class="text-xs text-[#7d613c] mt-1.5">Putri dari Bapak &hellip; &amp; Ibu &hellip;</p>
@@ -549,6 +557,15 @@
           c.ibu_wanita || params.get('ibu_wanita')
         );
 
+        if (c.foto_pria) {
+          document.getElementById('cfg-foto-pria-img').src = c.foto_pria;
+          document.getElementById('wrap-foto-pria').classList.remove('hidden');
+        }
+        if (c.foto_wanita) {
+          document.getElementById('cfg-foto-wanita-img').src = c.foto_wanita;
+          document.getElementById('wrap-foto-wanita').classList.remove('hidden');
+        }
+
         const rawTanggal = c.tanggal ?? c.Tanggal ?? c.tanggal_acara ?? c.tgl_acara ?? '';
         const tanggalTampil = normalisasiTanggalConfig(rawTanggal);
         if (tanggalTampil) {
@@ -629,58 +646,75 @@
     document.getElementById('form-hadiah').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('btn-hadiah');
-      const status = document.getElementById('hadiah-status');
-      btn.disabled = true; btn.innerText = 'Mengirim...';
+      const statusEl = document.getElementById('hadiah-status');
+      btn.disabled = true;
+      btn.innerText = 'Mengirim...';
+
+      const payload = {
+        action: 'addHadiah',
+        nama: document.getElementById('hadiah-nama').value.trim(),
+        metode: document.getElementById('hadiah-metode').value,
+        nominal: document.getElementById('hadiah-nominal').value.trim(),
+        catatan: document.getElementById('hadiah-catatan').value.trim()
+      };
+
       try {
         await fetch(API_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'addHadiah',
-            nama: document.getElementById('hadiah-nama').value,
-            metode: document.getElementById('hadiah-metode').value,
-            nominal: document.getElementById('hadiah-nominal').value || 0,
-            catatan: document.getElementById('hadiah-catatan').value
-          })
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
         });
-        status.innerText = 'Terima kasih! Konfirmasi hadiahmu sudah tercatat.';
-        status.classList.remove('hidden');
-        document.getElementById('hadiah-nominal').value = '';
-        document.getElementById('hadiah-catatan').value = '';
+        statusEl.innerText = 'Terima kasih! Konfirmasi hadiah Anda telah tercatat.';
+        statusEl.classList.remove('hidden');
+        document.getElementById('form-hadiah').reset();
       } catch (err) {
-        status.innerText = 'Gagal mengirim, silakan coba lagi.';
-        status.classList.remove('hidden');
+        statusEl.innerText = 'Gagal mengirim konfirmasi. Silakan coba lagi.';
+        statusEl.classList.remove('hidden');
       } finally {
-        btn.disabled = false; btn.innerText = 'Kirim Konfirmasi Hadiah';
+        btn.disabled = false;
+        btn.innerText = 'Kirim Konfirmasi Hadiah';
       }
     });
 
     document.getElementById('form-rsvp').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('btn-submit');
-      btn.disabled = true; btn.innerText = 'Mengirim...';
-      await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'addRSVP',
-          nama: document.getElementById('input-nama').value,
-          kehadiran: document.getElementById('input-kehadiran').value,
-          jumlah: document.getElementById('input-jumlah').value,
-          pesan: document.getElementById('input-pesan').value
-        })
-      });
-      document.getElementById('status-msg').innerText = 'Terima kasih! Konfirmasi dan ucapanmu sudah terkirim.';
-      document.getElementById('status-msg').classList.remove('hidden');
-      document.getElementById('input-pesan').value = '';
-      btn.disabled = false; btn.innerText = 'Kirim Konfirmasi';
-      setTimeout(loadUcapan, 1200);
+      const statusEl = document.getElementById('status-msg');
+      btn.disabled = true;
+      btn.innerText = 'Mengirim...';
+
+      const payload = {
+        action: 'addUcapan',
+        nama: document.getElementById('input-nama').value.trim(),
+        kehadiran: document.getElementById('input-kehadiran').value,
+        jumlah: document.getElementById('input-jumlah').value,
+        pesan: document.getElementById('input-pesan').value.trim()
+      };
+
+      try {
+        await fetch(API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        statusEl.innerText = 'Terima kasih! Konfirmasi & ucapan Anda telah terkirim.';
+        statusEl.classList.remove('hidden');
+        document.getElementById('form-rsvp').reset();
+        setTimeout(loadUcapan, 1200);
+      } catch (err) {
+        statusEl.innerText = 'Gagal mengirim ucapan. Silakan coba lagi.';
+        statusEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Kirim Konfirmasi';
+      }
     });
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
     loadConfig();
     loadUcapan();
+    setInterval(updateCountdown, 1000);
   </script>
 </body>
 </html>
