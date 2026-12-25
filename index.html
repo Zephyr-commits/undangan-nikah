@@ -45,34 +45,34 @@
       opacity: 1;
       transform: translateY(0);
     }
+    .jawa-card {
+      background: #fffaf0;
+      border: 1.5px solid #c5a059;
+      box-shadow: 0 10px 28px rgba(62, 39, 21, 0.07);
+    }
   </style>
 </head>
 <body class="antialiased overflow-hidden selection:bg-[#c5a059]/30">
 
-  <!-- 1. COVER / PEMBUKA (JAWA KLASIK — PAKAI ORNAMEN PNG ASLI) -->
+  <!-- 1. COVER / PEMBUKA (TEMA JAWA KLASIK) -->
   <div id="cover-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-between pt-7 pb-6 px-5 text-center bg-cover bg-center" style="background-image: radial-gradient(circle at top, #f7eedc, #efe0c2);">
-    <!-- Gradasi lembut atas & bawah saja (tengah foto 100% jernih!) -->
     <div id="hero-tint" class="absolute inset-0 hidden" style="background: linear-gradient(to bottom, rgba(28, 19, 10, 0.78) 0%, rgba(28, 19, 10, 0.35) 26%, rgba(28, 19, 10, 0.0) 42%, rgba(28, 19, 10, 0.0) 68%, rgba(28, 19, 10, 0.75) 100%);"></div>
 
-    <!-- Bingkai Garis Emas Tipis -->
     <div class="pointer-events-none absolute inset-2.5 z-10 border border-[#d4af37]/50 rounded-2xl"></div>
 
-    <!-- Ornamen Sudut Emas Jawa (4 Pojok - pakai file sudut.png) -->
-    <img src="sudut.png" alt="" class="pointer-events-none absolute top-2 left-2 w-20 h-20 z-10 object-contain drop-shadow" />
-    <img src="sudut.png" alt="" class="pointer-events-none absolute top-2 right-2 w-20 h-20 z-10 object-contain scale-x-[-1] drop-shadow" />
-    <img src="sudut.png" alt="" class="pointer-events-none absolute bottom-2 left-2 w-20 h-20 z-10 object-contain scale-y-[-1] drop-shadow" />
-    <img src="sudut.png" alt="" class="pointer-events-none absolute bottom-2 right-2 w-20 h-20 z-10 object-contain scale-[-1] drop-shadow" />
+    <img src="sudut.png?v=999" alt="" class="pointer-events-none absolute top-2 left-2 w-20 h-20 z-10 object-contain drop-shadow" />
+    <img src="sudut.png?v=999" alt="" class="pointer-events-none absolute top-2 right-2 w-20 h-20 z-10 object-contain scale-x-[-1] drop-shadow" />
+    <img src="sudut.png?v=999" alt="" class="pointer-events-none absolute bottom-2 left-2 w-20 h-20 z-10 object-contain scale-y-[-1] drop-shadow" />
+    <img src="sudut.png?v=999" alt="" class="pointer-events-none absolute bottom-2 right-2 w-20 h-20 z-10 object-contain scale-[-1] drop-shadow" />
 
-    <!-- BAGIAN ATAS: Gunungan Emas + Judul & Nama 2 Baris (DI ATAS WAJAH) -->
     <div class="relative z-20 w-full max-w-sm">
-      <img src="gunungan.png" alt="Ornamen Gunungan" class="w-36 h-auto mx-auto mb-1 drop-shadow-[0_3px_8px_rgba(0,0,0,0.65)]" />
+      <img src="gunungan.png?v=999" alt="Ornamen Gunungan" class="w-36 h-auto mx-auto mb-1 drop-shadow-[0_3px_8px_rgba(0,0,0,0.65)]" />
       <p class="uppercase tracking-[0.26em] text-[10px] text-[#f5e6c8] drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)] mb-0.5">The Wedding Of</p>
       <h1 id="cfg-judul" class="font-serif-jawa text-[28px] sm:text-3xl font-bold text-[#fff3d6] leading-[1.12] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] px-1">
         Fikri Iqbal Zulkaisi<br />&amp; Nur Malisa
       </h1>
     </div>
 
-    <!-- BAGIAN BAWAH: Kartu Nama Tamu Ramping & Tombol Buka -->
     <div class="relative z-20 w-full max-w-[300px]">
       <div class="bg-[#fffaf0]/95 backdrop-blur-sm border-2 border-[#c5a059] rounded-2xl p-[3px] shadow-xl">
         <div class="border border-[#d8bf8c] rounded-xl px-4 py-3.5">
@@ -88,49 +88,123 @@
   </div>
 
   <!-- KONTEN UTAMA UNDANGAN -->
-  <main id="main-content" class="max-w-md mx-auto pb-16">
+  <main id="main-content" class="max-w-md mx-auto pb-28">
 
-    <!-- 2. INFORMASI ACARA -->
-    <section class="p-6 pt-14 text-center reveal">
-      <p class="uppercase tracking-[0.2em] text-[10px] text-[#8c6b3b] mb-1">Informasi Acara</p>
-      <h3 class="font-serif-jawa text-3xl font-bold text-[#3e2715]">Waktu &amp; Tempat</h3>
-      <div class="ornament-line w-28 mx-auto my-2"></div>
-      <p class="text-[#7d613c] text-xs mb-5 leading-relaxed">
-        Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir memberikan doa restu.
-      </p>
-      <div class="bg-[#fffaf0] p-6 rounded-2xl shadow-sm border border-[#e0cda3]">
-        <p id="cfg-tanggal" class="font-semibold text-[#3e2715] text-base">Sabtu, 12 Desember 2026</p>
-        <p id="cfg-waktu" class="text-sm text-[#7d613c] mt-1">Pukul 09.00 WIB - Selesai</p>
-        <div class="ornament-line w-full my-4"></div>
-        <p id="cfg-lokasi" class="text-sm text-[#5c3d22]">Gedung Serbaguna, Surabaya</p>
-        <a id="cfg-maps" href="#" target="_blank" class="hidden inline-block mt-5 text-xs bg-[#5c3d22] text-[#fbf6ec] px-5 py-2.5 rounded-full hover:bg-[#462e19] transition">
-          Buka Google Maps
-        </a>
+    <!-- 2. SALAM & AYAT PEMBUKA -->
+    <section id="pembuka" class="relative px-6 pt-12 pb-6 text-center reveal">
+      <div class="jawa-card relative rounded-2xl p-1 overflow-hidden">
+        <img src="sudut.png?v=999" alt="" class="pointer-events-none absolute top-1.5 left-1.5 w-11 h-11 object-contain opacity-85" />
+        <img src="sudut.png?v=999" alt="" class="pointer-events-none absolute top-1.5 right-1.5 w-11 h-11 object-contain scale-x-[-1] opacity-85" />
+        <div class="border border-[#d8bf8c] rounded-xl px-5 py-7">
+          <img src="gunungan.png?v=999" alt="" class="w-20 h-auto mx-auto mb-3 opacity-95" />
+          <p class="font-serif-jawa italic text-2xl text-[#3e2715] mb-2">Assalamu&apos;alaikum Wr. Wb.</p>
+          <div class="ornament-line w-28 mx-auto my-3"></div>
+          <p class="text-xs text-[#7d613c] leading-relaxed">
+            &ldquo;Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.&rdquo;
+          </p>
+          <p class="text-[11px] font-semibold text-[#8c6b3b] mt-2.5 tracking-wide">QS. Ar-Rum : 21</p>
+        </div>
       </div>
     </section>
 
-    <!-- 3. GALERI FOTO (FEATURED + GRID 2 KOLOM) -->
-    <section id="galeri-section" class="px-6 my-12 hidden reveal">
+    <!-- 3. PROFIL MEMPELAI -->
+    <section id="mempelai" class="px-6 py-6 text-center reveal">
+      <p class="uppercase tracking-[0.22em] text-[10px] text-[#8c6b3b] mb-1">Mempelai Berbahagia</p>
+      <h2 class="font-serif-jawa text-3xl font-bold text-[#3e2715]">Fikri &amp; Malisa</h2>
+      <div class="ornament-line w-28 mx-auto my-2.5 mb-5"></div>
+
+      <div class="grid grid-cols-1 gap-4">
+        <div class="jawa-card rounded-2xl p-1">
+          <div class="border border-[#d8bf8c] rounded-xl p-5">
+            <p class="text-[10px] uppercase tracking-[0.2em] text-[#8c6b3b] mb-1">Mempelai Pria</p>
+            <h3 id="cfg-pria" class="font-serif-jawa text-2xl font-bold text-[#3e2715]">Fikri Iqbal Zulkaisi</h3>
+            <p class="text-xs text-[#7d613c] mt-1.5">Putra dari Bapak &hellip; &amp; Ibu &hellip;</p>
+          </div>
+        </div>
+
+        <div class="font-serif-jawa italic text-3xl text-[#b68b3e] leading-none">&amp;</div>
+
+        <div class="jawa-card rounded-2xl p-1">
+          <div class="border border-[#d8bf8c] rounded-xl p-5">
+            <p class="text-[10px] uppercase tracking-[0.2em] text-[#8c6b3b] mb-1">Mempelai Wanita</p>
+            <h3 id="cfg-wanita" class="font-serif-jawa text-2xl font-bold text-[#3e2715]">Nur Malisa</h3>
+            <p class="text-xs text-[#7d613c] mt-1.5">Putri dari Bapak &hellip; &amp; Ibu &hellip;</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. COUNTDOWN & INFORMASI ACARA -->
+    <section id="acara" class="px-6 py-6 text-center reveal">
+      <p class="uppercase tracking-[0.22em] text-[10px] text-[#8c6b3b] mb-1">Informasi Acara</p>
+      <h2 class="font-serif-jawa text-3xl font-bold text-[#3e2715]">Waktu &amp; Tempat</h2>
+      <div class="ornament-line w-28 mx-auto my-2.5 mb-5"></div>
+
+      <!-- Countdown -->
+      <div id="countdown-wrap" class="grid grid-cols-4 gap-2 mb-5">
+        <div class="bg-[#5c3d22] text-[#fbf6ec] rounded-xl py-3 px-1 border border-[#d4af37]/50 shadow-sm">
+          <div id="cd-days" class="font-serif-jawa text-2xl font-bold leading-none">00</div>
+          <div class="text-[10px] text-[#e7cfa0] mt-1">Hari</div>
+        </div>
+        <div class="bg-[#5c3d22] text-[#fbf6ec] rounded-xl py-3 px-1 border border-[#d4af37]/50 shadow-sm">
+          <div id="cd-hours" class="font-serif-jawa text-2xl font-bold leading-none">00</div>
+          <div class="text-[10px] text-[#e7cfa0] mt-1">Jam</div>
+        </div>
+        <div class="bg-[#5c3d22] text-[#fbf6ec] rounded-xl py-3 px-1 border border-[#d4af37]/50 shadow-sm">
+          <div id="cd-mins" class="font-serif-jawa text-2xl font-bold leading-none">00</div>
+          <div class="text-[10px] text-[#e7cfa0] mt-1">Menit</div>
+        </div>
+        <div class="bg-[#5c3d22] text-[#fbf6ec] rounded-xl py-3 px-1 border border-[#d4af37]/50 shadow-sm">
+          <div id="cd-secs" class="font-serif-jawa text-2xl font-bold leading-none">00</div>
+          <div class="text-[10px] text-[#e7cfa0] mt-1">Detik</div>
+        </div>
+      </div>
+
+      <!-- Kartu Detail Acara -->
+      <div class="jawa-card relative rounded-2xl p-1 overflow-hidden">
+        <img src="sudut.png?v=999" alt="" class="pointer-events-none absolute bottom-1.5 left-1.5 w-11 h-11 object-contain scale-y-[-1] opacity-80" />
+        <img src="sudut.png?v=999" alt="" class="pointer-events-none absolute bottom-1.5 right-1.5 w-11 h-11 object-contain scale-[-1] opacity-80" />
+        <div class="border border-[#d8bf8c] rounded-xl p-6">
+          <p id="cfg-tanggal" class="font-semibold text-[#3e2715] text-base">Sabtu, 12 Desember 2026</p>
+          <p id="cfg-waktu" class="text-sm text-[#7d613c] mt-1">Pukul 09.00 WIB - Selesai</p>
+          <div class="ornament-line w-full my-4"></div>
+          <p id="cfg-lokasi" class="text-sm text-[#5c3d22] leading-relaxed">Gedung Serbaguna, Surabaya</p>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5 mt-5">
+            <a id="cfg-maps" href="#" target="_blank" rel="noopener" class="hidden inline-flex items-center gap-1.5 text-xs bg-[#5c3d22] text-[#fbf6ec] px-4 py-2.5 rounded-full hover:bg-[#462e19] transition">
+              Buka Google Maps
+            </a>
+            <button type="button" onclick="simpanKalender()" class="inline-flex items-center gap-1.5 text-xs bg-[#efe0c2] text-[#4a3520] border border-[#c5a059] px-4 py-2.5 rounded-full hover:bg-[#e5d0a5] transition">
+              Simpan Kalender
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GALERI FOTO -->
+    <section id="galeri-section" class="px-6 py-6 hidden reveal">
       <div class="text-center mb-5">
-        <h3 class="font-serif-jawa text-3xl font-bold text-[#3e2715]">Galeri Foto</h3>
+        <p class="uppercase tracking-[0.22em] text-[10px] text-[#8c6b3b] mb-1">Kenangan</p>
+        <h2 class="font-serif-jawa text-3xl font-bold text-[#3e2715]">Galeri Foto</h2>
         <div class="ornament-line w-28 mx-auto my-2"></div>
         <p class="text-xs text-[#7d613c]">Momen-momen bahagia perjalanan cinta kami</p>
       </div>
       <div id="galeri-grid" class="grid grid-cols-2 gap-3"></div>
     </section>
 
-    <!-- 4. AMPLOP DIGITAL / KADO DIGITAL & QRIS -->
-    <section id="hadiah-section" class="px-6 my-12 reveal">
+    <!-- 6. AMPLOP DIGITAL -->
+    <section id="hadiah-section" class="px-6 py-6 reveal">
       <div class="text-center mb-5">
-        <h3 class="font-serif-jawa text-3xl font-bold text-[#3e2715]">Kado &amp; Amplop Digital</h3>
+        <p class="uppercase tracking-[0.22em] text-[10px] text-[#8c6b3b] mb-1">Tanda Kasih</p>
+        <h2 class="font-serif-jawa text-3xl font-bold text-[#3e2715]">Kado &amp; Amplop Digital</h2>
         <div class="ornament-line w-28 mx-auto my-2"></div>
         <p class="text-xs text-[#7d613c] leading-relaxed">
           Doa restu Anda adalah hadiah terindah, namun jika ingin memberikan tanda kasih, Anda dapat melalui:
         </p>
       </div>
 
-      <!-- Kartu Transfer Bank -->
-      <div id="card-bank" class="bg-[#fffaf0] p-5 rounded-2xl shadow-sm border border-[#e0cda3] mb-4 hidden">
+      <div id="card-bank" class="jawa-card rounded-2xl p-5 mb-4 hidden">
         <span class="inline-block bg-[#5c3d22] text-[#fbf6ec] text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-3">Kartu Transfer Bank</span>
         <div class="flex items-center justify-between gap-3">
           <div>
@@ -138,14 +212,13 @@
             <p id="cfg-bank-norek" class="text-xl font-bold text-[#3e2715] tracking-wide">1234567890</p>
             <p class="text-xs text-[#7d613c] mt-0.5">a.n. <span id="cfg-bank-an">Fikri Iqbal Zulkaisi</span></p>
           </div>
-          <button type="button" onclick="salinRekening()" class="shrink-0 bg-[#efe0c2] hover:bg-[#e5d0a5] text-[#4a3520] text-xs font-medium px-3.5 py-2 rounded-lg transition">
+          <button type="button" onclick="salinRekening()" class="shrink-0 bg-[#efe0c2] hover:bg-[#e5d0a5] text-[#4a3520] text-xs font-medium px-3.5 py-2 rounded-lg border border-[#c5a059] transition">
             Salin
           </button>
         </div>
       </div>
 
-      <!-- Kartu QRIS -->
-      <div id="card-qris" class="bg-[#fffaf0] p-5 rounded-2xl shadow-sm border border-[#e0cda3] text-center mb-4 hidden">
+      <div id="card-qris" class="jawa-card rounded-2xl p-5 text-center mb-4 hidden">
         <span class="inline-block bg-[#5c3d22] text-[#fbf6ec] text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-3">Scan QRIS</span>
         <button type="button" onclick="openLightbox(document.getElementById('cfg-qris-img').src)" class="block mx-auto group">
           <img id="cfg-qris-img" src="" alt="QRIS Undangan" class="w-48 h-48 mx-auto object-contain rounded-xl border border-[#d8bf8c] bg-white p-2 transition group-hover:scale-105" />
@@ -153,9 +226,8 @@
         <p class="text-[11px] text-[#7d613c] mt-2">Klik QR untuk memperbesar, lalu scan atau screenshot</p>
       </div>
 
-      <!-- Form Konfirmasi Hadiah -->
-      <div class="bg-[#fffaf0] p-5 rounded-2xl shadow-sm border border-[#e0cda3]">
-        <h4 class="font-serif-jawa text-xl font-bold text-[#3e2715] text-center">Konfirmasi Kiriman Hadiah</h4>
+      <div class="jawa-card rounded-2xl p-5">
+        <h3 class="font-serif-jawa text-xl font-bold text-[#3e2715] text-center">Konfirmasi Kiriman Hadiah</h3>
         <p class="text-[11px] text-[#7d613c] text-center mb-4">Agar dapat kami catat &amp; ucapkan terima kasih</p>
         <form id="form-hadiah" class="space-y-3">
           <div>
@@ -187,10 +259,10 @@
       </div>
     </section>
 
-    <!-- 5. RSVP & DOA UCAPAN -->
-    <section id="rsvp" class="p-6 reveal">
-      <div class="bg-[#fffaf0] p-6 rounded-2xl shadow-sm border border-[#e0cda3]">
-        <h3 class="font-serif-jawa text-2xl font-bold text-[#3e2715] text-center">Konfirmasi Kehadiran &amp; Ucapan</h3>
+    <!-- 7. RSVP & DOA UCAPAN -->
+    <section id="rsvp" class="px-6 py-6 reveal">
+      <div class="jawa-card rounded-2xl p-6">
+        <h2 class="font-serif-jawa text-2xl font-bold text-[#3e2715] text-center">Konfirmasi Kehadiran &amp; Ucapan</h2>
         <div class="ornament-line w-24 mx-auto my-2 mb-5"></div>
         <form id="form-rsvp" class="space-y-4">
           <div>
@@ -223,13 +295,30 @@
       </div>
 
       <div class="mt-8">
-        <h4 class="text-sm font-semibold text-[#5c3d22] mb-3">Doa &amp; Ucapan Tamu</h4>
-        <div id="list-ucapan" class="space-y-3">
+        <h3 class="text-sm font-semibold text-[#5c3d22] mb-3">Doa &amp; Ucapan Tamu</h3>
+        <div id="list-ucapan" class="space-y-3 max-h-96 overflow-y-auto pr-1">
           <p class="text-xs text-[#8c6b3b]">Memuat ucapan...</p>
         </div>
       </div>
+
+      <!-- Penutup -->
+      <div class="text-center mt-10 pt-4">
+        <img src="gunungan.png?v=999" alt="" class="w-16 h-auto mx-auto mb-2 opacity-90" />
+        <p class="text-xs text-[#7d613c]">Terima kasih atas doa &amp; kehadiran Anda.</p>
+        <p id="cfg-penutup" class="font-serif-jawa text-2xl font-bold text-[#3e2715] mt-1">Fikri &amp; Malisa</p>
+      </div>
     </section>
   </main>
+
+  <!-- FLOATING BOTTOM NAVIGATION -->
+  <nav id="bottom-nav" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-sm bg-[#fffaf0]/95 backdrop-blur-md border border-[#c5a059] rounded-full px-3 py-2 shadow-xl">
+    <div class="grid grid-cols-4 text-center text-[11px] font-medium text-[#5c3d22]">
+      <a href="#acara" class="py-1 rounded-full hover:bg-[#efe0c2] transition">Acara</a>
+      <a href="#galeri-section" class="py-1 rounded-full hover:bg-[#efe0c2] transition">Galeri</a>
+      <a href="#hadiah-section" class="py-1 rounded-full hover:bg-[#efe0c2] transition">Hadiah</a>
+      <a href="#rsvp" class="py-1 rounded-full hover:bg-[#efe0c2] transition">RSVP</a>
+    </div>
+  </nav>
 
   <!-- LIGHTBOX MODAL -->
   <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
@@ -241,6 +330,21 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzreCeS9aD9UNkBNTRXhLJpYfoFb_IXCrnl5vBFB9Ied-nBZrvlMXGSLoF5Syw-YHpb7A/exec';
+
+    const BULAN_ID = {
+      januari: 0, februari: 1, maret: 2, april: 3, mei: 4, juni: 5,
+      juli: 6, agustus: 7, september: 8, oktober: 9, november: 10, desember: 11,
+      jan: 0, feb: 1, mar: 2, apr: 3, mei: 4, jun: 5,
+      jul: 6, agu: 7, ags: 7, sep: 8, okt: 9, nov: 10, des: 11
+    };
+
+    let currentConfig = {
+      tanggal: 'Sabtu, 12 Desember 2026',
+      waktu: 'Pukul 09.00 WIB - Selesai',
+      lokasi: 'Gedung Serbaguna, Surabaya',
+      judul: 'Fikri Iqbal Zulkaisi & Nur Malisa'
+    };
+    let countdownTarget = null;
 
     const params = new URLSearchParams(window.location.search);
     const namaTamu = params.get('to') || 'Tamu Undangan';
@@ -261,7 +365,7 @@
         entries.forEach(e => {
           if (e.isIntersecting) e.target.classList.add('visible');
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.1 });
       document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
     }
 
@@ -290,30 +394,115 @@
       navigator.clipboard.writeText(norek).then(() => alert('Nomor rekening disalin: ' + norek));
     }
 
+    function parseTanggalAcara(tanggalStr, waktuStr) {
+      if (!tanggalStr) return null;
+      const clean = String(tanggalStr).trim();
+
+      let hour = 9, minute = 0;
+      if (waktuStr) {
+        const mTime = String(waktuStr).match(/(\d{1,2})[:.](\d{2})/);
+        if (mTime) {
+          hour = Math.min(23, Math.max(0, parseInt(mTime[1], 10)));
+          minute = Math.min(59, Math.max(0, parseInt(mTime[2], 10)));
+        }
+      }
+
+      // Format YYYY-MM-DD
+      const isoMatch = clean.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if (isoMatch) {
+        return new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]), hour, minute, 0);
+      }
+
+      // Format DD/MM/YYYY atau DD-MM-YYYY
+      const dmyMatch = clean.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+      if (dmyMatch) {
+        return new Date(Number(dmyMatch[3]), Number(dmyMatch[2]) - 1, Number(dmyMatch[1]), hour, minute, 0);
+      }
+
+      // Format Indonesia: "Sabtu, 12 Desember 2026" atau "12 Desember 2026"
+      const idMatch = clean.toLowerCase().match(/(\d{1,2})\s+([a-zA-Z]+)\s+(\d{4})/);
+      if (idMatch) {
+        const day = Number(idMatch[1]);
+        const month = BULAN_ID[idMatch[2]];
+        const year = Number(idMatch[3]);
+        if (month !== undefined) {
+          return new Date(year, month, day, hour, minute, 0);
+        }
+      }
+
+      const fallback = new Date(clean);
+      return Number.isNaN(fallback.getTime()) ? null : fallback;
+    }
+
+    function updateCountdown() {
+      const target = countdownTarget || parseTanggalAcara(currentConfig.tanggal, currentConfig.waktu);
+      if (!target) return;
+      const diff = target.getTime() - Date.now();
+      const clamped = Math.max(0, diff);
+      const days = Math.floor(clamped / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((clamped / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((clamped / (1000 * 60)) % 60);
+      const secs = Math.floor((clamped / 1000) % 60);
+
+      document.getElementById('cd-days').innerText = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').innerText = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').innerText = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').innerText = String(secs).padStart(2, '0');
+    }
+
+    function simpanKalender() {
+      const target = countdownTarget || parseTanggalAcara(currentConfig.tanggal, currentConfig.waktu) || new Date(Date.now() + 86400000);
+      const end = new Date(target.getTime() + 3 * 60 * 60 * 1000);
+      const fmt = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const title = encodeURIComponent(`Pernikahan ${currentConfig.judul}`);
+      const loc = encodeURIComponent(currentConfig.lokasi);
+      const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${fmt(target)}/${fmt(end)}&location=${loc}`;
+      window.open(url, '_blank', 'noopener');
+    }
+
     async function loadConfig() {
       try {
-        const res = await fetch(`${API_URL}?action=getConfig`);
+        const cacheBust = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        const res = await fetch(`${API_URL}?action=getConfig&_t=${cacheBust}&v=999`, { cache: 'no-store' });
         const json = await res.json();
         if (json.status !== 'success') return;
-        const c = json.data;
+        const c = json.data || {};
+
         if (c.judul_mempelai) {
+          currentConfig.judul = c.judul_mempelai;
           const parts = c.judul_mempelai.split('&');
           if (parts.length === 2) {
             document.getElementById('cfg-judul').innerHTML = `${parts[0].trim()}<br />&amp; ${parts[1].trim()}`;
+            document.getElementById('cfg-pria').innerText = parts[0].trim();
+            document.getElementById('cfg-wanita').innerText = parts[1].trim();
           } else {
             document.getElementById('cfg-judul').innerText = c.judul_mempelai;
           }
         }
-        if (c.tanggal) document.getElementById('cfg-tanggal').innerText = c.tanggal;
-        if (c.waktu) document.getElementById('cfg-waktu').innerText = c.waktu;
-        if (c.lokasi) document.getElementById('cfg-lokasi').innerText = c.lokasi;
+        if (c.tanggal) {
+          currentConfig.tanggal = c.tanggal;
+          document.getElementById('cfg-tanggal').innerText = c.tanggal;
+        }
+        if (c.waktu) {
+          currentConfig.waktu = c.waktu;
+          document.getElementById('cfg-waktu').innerText = c.waktu;
+        }
+        if (c.lokasi) {
+          currentConfig.lokasi = c.lokasi;
+          document.getElementById('cfg-lokasi').innerText = c.lokasi;
+        }
+
+        countdownTarget = parseTanggalAcara(currentConfig.tanggal, currentConfig.waktu);
+        updateCountdown();
+
         if (c.maps_url) {
           const mapsBtn = document.getElementById('cfg-maps');
           mapsBtn.href = c.maps_url;
           mapsBtn.classList.remove('hidden');
         }
         if (c.foto_cover) {
-          document.getElementById('cover-overlay').style.backgroundImage = `url('${c.foto_cover}')`;
+          const coverUrl = c.foto_cover.includes('?') ? `${c.foto_cover}&_t=${cacheBust}` : `${c.foto_cover}?_t=${cacheBust}`;
+          document.getElementById('cover-overlay').style.backgroundImage = `url('${coverUrl}')`;
           document.getElementById('hero-tint').classList.remove('hidden');
         }
         if (c.foto_galeri) {
@@ -323,7 +512,7 @@
             document.getElementById('galeri-grid').innerHTML = urls.map((u, idx) => {
               const isFeatured = idx === 0;
               return `
-                <button type="button" onclick="openLightbox('${u.replace(/'/g, "\\'")}')" class="group relative overflow-hidden rounded-xl border border-[#d8bf8c] shadow-sm focus:outline-none ${isFeatured ? 'col-span-2 aspect-[4/3]' : 'aspect-square'}">
+                <button type="button" onclick="openLightbox('${u.replace(/'/g, "\\'")}')" class="group relative overflow-hidden rounded-xl border border-[#c5a059] shadow-sm focus:outline-none ${isFeatured ? 'col-span-2 aspect-[4/3]' : 'aspect-square'}">
                   <img src="${u}" loading="lazy" alt="Foto galeri ${idx + 1}" class="w-full h-full object-cover pointer-events-none transition duration-300 group-hover:scale-105" />
                   <span class="absolute bottom-2 right-2 bg-[#3e2715]/65 text-[#fbf6ec] text-[10px] px-2 py-0.5 rounded-full opacity-0 group-hover:opacity-100 transition">
                     Perbesar
@@ -347,7 +536,7 @@
 
     async function loadUcapan() {
       try {
-        const res = await fetch(`${API_URL}?action=getUcapan`);
+        const res = await fetch(`${API_URL}?action=getUcapan&_t=${Date.now()}`, { cache: 'no-store' });
         const json = await res.json();
         const container = document.getElementById('list-ucapan');
         if (!json.data || json.data.length === 0) {
@@ -416,6 +605,8 @@
       setTimeout(loadUcapan, 1200);
     });
 
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
     loadConfig();
     loadUcapan();
   </script>
