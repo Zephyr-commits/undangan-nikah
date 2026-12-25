@@ -5,82 +5,267 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Undangan Pernikahan</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #fbf6ec;
+      color: #4a3520;
+    }
+    .font-serif-jawa {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .ornament-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c5a059, transparent);
+    }
+    /* Animasi Cover Slide Up */
+    #cover-overlay {
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+    }
+    #cover-overlay.cover-open {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    /* Animasi Fade-in & Slide-up saat di-scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
 </head>
-<body class="bg-stone-50 text-stone-800 font-sans antialiased">
+<body class="antialiased overflow-hidden selection:bg-[#c5a059]/30">
 
-  <section id="hero-section" class="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-stone-100 to-stone-200 bg-cover bg-center relative">
-    <div id="hero-overlay" class="absolute inset-0 bg-white/75 hidden"></div>
+  <!-- 1. COVER / PEMBUKA (PERSONALIZED) -->
+  <div id="cover-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 text-center bg-cover bg-center" style="background-image: radial-gradient(circle at top, #f7eedc, #efe0c2);">
+    <div id="hero-tint" class="absolute inset-0 bg-[#fbf6ec]/80 hidden"></div>
     <div class="relative z-10 max-w-sm w-full">
-      <p class="uppercase tracking-widest text-xs text-stone-500 mb-3">The Wedding Of</p>
-      <h1 id="cfg-judul" class="text-4xl font-serif font-bold text-stone-900 mb-6">Fikri & Pasangan</h1>
-      <div class="bg-white/90 backdrop-blur border border-stone-200 rounded-xl p-6 shadow-sm">
-        <p class="text-sm text-stone-500 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
-        <h2 id="nama-tamu" class="text-xl font-semibold text-stone-900 mb-4">Tamu Undangan</h2>
-        <a href="#rsvp" class="inline-block bg-stone-800 text-white text-sm px-6 py-2.5 rounded-full hover:bg-stone-700 transition">Buka Undangan</a>
+      <p class="uppercase tracking-[0.25em] text-[11px] text-[#8c6b3b] mb-2">The Wedding Of</p>
+      <div class="ornament-line w-24 mx-auto mb-4"></div>
+      <h1 id="cfg-judul" class="font-serif-jawa text-5xl font-bold text-[#3e2715] mb-8 leading-tight">Fikri & Pasangan</h1>
+
+      <div class="bg-[#fffaf0]/95 backdrop-blur border border-[#d8bf8c] rounded-2xl p-6 shadow-md">
+        <p class="text-xs text-[#7d613c] mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+        <h2 id="nama-tamu" class="text-xl font-semibold text-[#3e2715] mb-1">Tamu Undangan</h2>
+        <p class="text-xs text-[#8c6b3b] mb-5">Anda mendapatkan undangan pernikahan</p>
+        <button type="button" onclick="bukaUndangan()" class="inline-flex items-center gap-2 bg-[#5c3d22] text-[#fbf6ec] text-sm px-7 py-2.5 rounded-full hover:bg-[#462e19] transition shadow-sm">
+          Buka Undangan
+        </button>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section class="max-w-md mx-auto p-6 text-center my-10">
-    <h3 class="text-2xl font-serif font-bold mb-2">Waktu & Tempat</h3>
-    <p class="text-stone-600 text-sm mb-4">Merupakan suatu kehormatan bagi kami apabila Anda berkenan hadir memberikan doa restu.</p>
-    <div class="bg-white p-5 rounded-xl shadow-sm border border-stone-200">
-      <p id="cfg-tanggal" class="font-semibold">Sabtu, 12 Desember 2026</p>
-      <p id="cfg-waktu" class="text-sm text-stone-600 mt-1">Pukul 09.00 WIB - Selesai</p>
-      <p id="cfg-lokasi" class="text-sm text-stone-500 mt-2">Gedung Serbaguna, Surabaya</p>
-      <a id="cfg-maps" href="#" target="_blank" class="hidden inline-block mt-4 text-xs bg-stone-800 text-white px-4 py-2 rounded-full hover:bg-stone-700">Buka Google Maps</a>
-    </div>
-  </section>
+  <!-- KONTEN UTAMA UNDANGAN -->
+  <main id="main-content" class="max-w-md mx-auto pb-16">
 
-  <section id="galeri-section" class="max-w-md mx-auto px-6 mb-10 hidden">
-    <h3 class="text-xl font-serif font-bold text-center mb-4">Galeri</h3>
-    <div id="galeri-grid" class="grid grid-cols-2 gap-3"></div>
-  </section>
+    <!-- 2. INFORMASI ACARA -->
+    <section class="p-6 pt-14 text-center reveal">
+      <p class="uppercase tracking-[0.2em] text-[10px] text-[#8c6b3b] mb-1">Informasi Acara</p>
+      <h3 class="font-serif-jawa text-3xl font-bold text-[#3e2715]">Waktu & Tempat</h3>
+      <div class="ornament-line w-28 mx-auto my-2"></div>
+      <p class="text-[#7d613c] text-xs mb-5 leading-relaxed">
+        Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir memberikan doa restu.
+      </p>
+      <div class="bg-[#fffaf0] p-6 rounded-2xl shadow-sm border border-[#e0cda3]">
+        <p id="cfg-tanggal" class="font-semibold text-[#3e2715] text-base">Sabtu, 12 Desember 2026</p>
+        <p id="cfg-waktu" class="text-sm text-[#7d613c] mt-1">Pukul 09.00 WIB - Selesai</p>
+        <div class="ornament-line w-full my-4"></div>
+        <p id="cfg-lokasi" class="text-sm text-[#5c3d22]">Gedung Serbaguna, Surabaya</p>
+        <a id="cfg-maps" href="#" target="_blank" class="hidden inline-block mt-5 text-xs bg-[#5c3d22] text-[#fbf6ec] px-5 py-2.5 rounded-full hover:bg-[#462e19] transition">
+          Buka Google Maps
+        </a>
+      </div>
+    </section>
 
-  <section id="rsvp" class="max-w-md mx-auto p-6 mb-16">
-    <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
-      <h3 class="text-xl font-serif font-bold mb-4 text-center">Konfirmasi Kehadiran & Ucapan</h3>
-      <form id="form-rsvp" class="space-y-4">
-        <div>
-          <label class="block text-xs font-medium text-stone-600 mb-1">Nama</label>
-          <input type="text" id="input-nama" required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm" />
-        </div>
-        <div class="grid grid-cols-2 gap-3">
+    <!-- 3. GALERI FOTO (FEATURED + GRID 2 KOLOM) -->
+    <section id="galeri-section" class="px-6 my-12 hidden reveal">
+      <div class="text-center mb-5">
+        <h3 class="font-serif-jawa text-3xl font-bold text-[#3e2715]">Galeri Foto</h3>
+        <div class="ornament-line w-28 mx-auto my-2"></div>
+        <p class="text-xs text-[#7d613c]">Momen-momen bahagia perjalanan cinta kami</p>
+      </div>
+      <div id="galeri-grid" class="grid grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- 4. AMPLOP DIGITAL / KADO DIGITAL & QRIS -->
+    <section id="hadiah-section" class="px-6 my-12 reveal">
+      <div class="text-center mb-5">
+        <h3 class="font-serif-jawa text-3xl font-bold text-[#3e2715]">Kado & Amplop Digital</h3>
+        <div class="ornament-line w-28 mx-auto my-2"></div>
+        <p class="text-xs text-[#7d613c] leading-relaxed">
+          Doa restu Anda adalah hadiah terindah, namun jika ingin memberikan tanda kasih, Anda dapat melalui:
+        </p>
+      </div>
+
+      <!-- Kartu Transfer Bank -->
+      <div id="card-bank" class="bg-[#fffaf0] p-5 rounded-2xl shadow-sm border border-[#e0cda3] mb-4 hidden">
+        <span class="inline-block bg-[#5c3d22] text-[#fbf6ec] text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-3">Kartu Transfer Bank</span>
+        <div class="flex items-center justify-between gap-3">
           <div>
-            <label class="block text-xs font-medium text-stone-600 mb-1">Kehadiran</label>
-            <select id="input-kehadiran" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm">
-              <option value="Hadir">Hadir</option>
-              <option value="Tidak Hadir">Tidak Hadir</option>
-              <option value="Ragu">Masih Ragu</option>
-            </select>
+            <p id="cfg-bank-nama" class="text-xs font-semibold text-[#8c6b3b]">BANK BCA</p>
+            <p id="cfg-bank-norek" class="text-xl font-bold text-[#3e2715] tracking-wide">1234567890</p>
+            <p class="text-xs text-[#7d613c] mt-0.5">a.n. <span id="cfg-bank-an">Fikri Iqbal Zulkaisi</span></p>
+          </div>
+          <button type="button" onclick="salinRekening()" class="shrink-0 bg-[#efe0c2] hover:bg-[#e5d0a5] text-[#4a3520] text-xs font-medium px-3.5 py-2 rounded-lg transition">
+            Salin
+          </button>
+        </div>
+      </div>
+
+      <!-- Kartu QRIS -->
+      <div id="card-qris" class="bg-[#fffaf0] p-5 rounded-2xl shadow-sm border border-[#e0cda3] text-center mb-4 hidden">
+        <span class="inline-block bg-[#5c3d22] text-[#fbf6ec] text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-3">Scan QRIS</span>
+        <button type="button" onclick="openLightbox(document.getElementById('cfg-qris-img').src)" class="block mx-auto group">
+          <img id="cfg-qris-img" src="" alt="QRIS Undangan" class="w-48 h-48 mx-auto object-contain rounded-xl border border-[#d8bf8c] bg-white p-2 transition group-hover:scale-105" />
+        </button>
+        <p class="text-[11px] text-[#7d613c] mt-2">Klik QR untuk memperbesar, lalu scan atau screenshot</p>
+      </div>
+
+      <!-- Form Konfirmasi Hadiah -->
+      <div class="bg-[#fffaf0] p-5 rounded-2xl shadow-sm border border-[#e0cda3]">
+        <h4 class="font-serif-jawa text-xl font-bold text-[#3e2715] text-center">Konfirmasi Kiriman Hadiah</h4>
+        <p class="text-[11px] text-[#7d613c] text-center mb-4">Agar dapat kami catat & ucapkan terima kasih</p>
+        <form id="form-hadiah" class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-[#7d613c] mb-1">Nama Pengirim</label>
+            <input type="text" id="hadiah-nama" required class="w-full bg-white border border-[#d8bf8c] rounded-lg px-3 py-2 text-sm text-[#3e2715] focus:outline-none focus:ring-2 focus:ring-[#c5a059]" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-[#7d613c] mb-1">Metode</label>
+              <select id="hadiah-metode" class="w-full bg-white border border-[#d8bf8c] rounded-lg px-3 py-2 text-sm text-[#3e2715] focus:outline-none focus:ring-2 focus:ring-[#c5a059]">
+                <option value="Transfer Bank">Transfer Bank</option>
+                <option value="QRIS">QRIS</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-[#7d613c] mb-1">Nominal (Opsional)</label>
+              <input type="number" id="hadiah-nominal" placeholder="100000" class="w-full bg-white border border-[#d8bf8c] rounded-lg px-3 py-2 text-sm text-[#3e2715] focus:outline-none focus:ring-2 focus:ring-[#c5a059]" />
+            </div>
           </div>
           <div>
-            <label class="block text-xs font-medium text-stone-600 mb-1">Jumlah Tamu</label>
-            <input type="number" id="input-jumlah" min="1" max="5" value="1" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm" />
+            <label class="block text-xs font-medium text-[#7d613c] mb-1">Pesan / Catatan</label>
+            <textarea id="hadiah-catatan" rows="2" placeholder="Selamat menempuh hidup baru..." class="w-full bg-white border border-[#d8bf8c] rounded-lg px-3 py-2 text-sm text-[#3e2715] focus:outline-none focus:ring-2 focus:ring-[#c5a059]"></textarea>
           </div>
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-stone-600 mb-1">Ucapan & Doa</label>
-          <textarea id="input-pesan" rows="3" required placeholder="Tulis doa terbaik..." class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm"></textarea>
-        </div>
-        <button type="submit" id="btn-submit" class="w-full bg-stone-800 text-white py-2.5 rounded-lg text-sm font-medium hover:bg-stone-700 transition">Kirim Konfirmasi</button>
-      </form>
-      <p id="status-msg" class="text-center text-xs text-emerald-600 mt-3 hidden"></p>
-    </div>
+          <button type="submit" id="btn-hadiah" class="w-full bg-[#5c3d22] text-[#fbf6ec] py-2.5 rounded-lg text-sm font-medium hover:bg-[#462e19] transition">
+            Kirim Konfirmasi Hadiah
+          </button>
+        </form>
+        <p id="hadiah-status" class="text-center text-xs text-emerald-700 mt-3 hidden"></p>
+      </div>
+    </section>
 
-    <div class="mt-8">
-      <h4 class="text-sm font-semibold text-stone-700 mb-3">Doa & Ucapan Tamu</h4>
-      <div id="list-ucapan" class="space-y-3"><p class="text-xs text-stone-400">Memuat ucapan...</p></div>
-    </div>
-  </section>
+    <!-- 5. RSVP & DOA UCAPAN -->
+    <section id="rsvp" class="p-6 reveal">
+      <div class="bg-[#fffaf0] p-6 rounded-2xl shadow-sm border border-[#e0cda3]">
+        <h3 class="font-serif-jawa text-2xl font-bold text-[#3e2715] text-center">Konfirmasi Kehadiran & Ucapan</h3>
+        <div class="ornament-line w-24 mx-auto my-2 mb-5"></div>
+        <form id="form-rsvp" class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-[#7d613c] mb-1">Nama</label>
+            <input type="text" id="input-nama" required class="w-full bg-white border border-[#d8bf8c] rounded-lg px-3 py-2 text-sm text-[#3e2715] focus:outline-none focus:ring-2 focus:ring-[#c5a059]" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-[#7d613c] mb-1">Kehadiran</label>
+              <select id="input-kehadiran" class="w-full bg-white border border-[#d8bf8c] rounded-lg px-3 py-2 text-sm text-[#3e2715] focus:outline-none focus:ring-2 focus:ring-[#c5a059]">
+                <option value="Hadir">Hadir</option>
+                <option value="Tidak Hadir">Tidak Hadir</option>
+                <option value="Ragu">Masih Ragu</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-[#7d613c] mb-1">Jumlah Tamu</label>
+              <input type="number" id="input-jumlah" min="1" max="5" value="1" class="w-full bg-white border border-[#d8bf8c] rounded-lg px-3 py-2 text-sm text-[#3e2715] focus:outline-none focus:ring-2 focus:ring-[#c5a059]" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-[#7d613c] mb-1">Ucapan & Doa</label>
+            <textarea id="input-pesan" rows="3" required placeholder="Tulis doa terbaik..." class="w-full bg-white border border-[#d8bf8c] rounded-lg px-3 py-2 text-sm text-[#3e2715] focus:outline-none focus:ring-2 focus:ring-[#c5a059]"></textarea>
+          </div>
+          <button type="submit" id="btn-submit" class="w-full bg-[#5c3d22] text-[#fbf6ec] py-2.5 rounded-lg text-sm font-medium hover:bg-[#462e19] transition">
+            Kirim Konfirmasi
+          </button>
+        </form>
+        <p id="status-msg" class="text-center text-xs text-emerald-700 mt-3 hidden"></p>
+      </div>
+
+      <div class="mt-8">
+        <h4 class="text-sm font-semibold text-[#5c3d22] mb-3">Doa & Ucapan Tamu</h4>
+        <div id="list-ucapan" class="space-y-3">
+          <p class="text-xs text-[#8c6b3b]">Memuat ucapan...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
+    <button onclick="closeLightbox()" aria-label="Tutup" class="absolute top-4 right-4 text-white/90 hover:text-white bg-white/15 hover:bg-white/25 rounded-full w-10 h-10 flex items-center justify-center text-xl">
+      &times;
+    </button>
+    <img id="lightbox-img" src="" alt="Foto diperbesar" onclick="event.stopPropagation()" class="max-h-[85vh] max-w-full rounded-xl shadow-2xl border border-[#c5a059]/40 object-contain" />
+  </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbzreCeS9aD9UNkBNTRXhLJpYfoFb_IXCrnl5vBFB9Ied-nBZrvlMXGSLoF5Syw-YHpb7A/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwU98NT6qkdJ25dKAxR9qXNhpNxxPakwkNwPslSeAoS3DVd0Tax-r_rjqtlrsP7axAf/exec';
 
     const params = new URLSearchParams(window.location.search);
     const namaTamu = params.get('to') || 'Tamu Undangan';
     document.getElementById('nama-tamu').innerText = namaTamu;
-    document.getElementById('input-nama').value = namaTamu !== 'Tamu Undangan' ? namaTamu : '';
+    if (namaTamu !== 'Tamu Undangan') {
+      document.getElementById('input-nama').value = namaTamu;
+      document.getElementById('hadiah-nama').value = namaTamu;
+    }
+
+    function bukaUndangan() {
+      document.getElementById('cover-overlay').classList.add('cover-open');
+      document.body.classList.remove('overflow-hidden');
+      initReveal();
+    }
+
+    function initReveal() {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) e.target.classList.add('visible');
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    }
+
+    function openLightbox(url) {
+      document.getElementById('lightbox-img').src = url;
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+      document.getElementById('lightbox-img').src = '';
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    function salinRekening() {
+      const norek = document.getElementById('cfg-bank-norek').innerText.trim();
+      navigator.clipboard.writeText(norek).then(() => alert('Nomor rekening disalin: ' + norek));
+    }
 
     async function loadConfig() {
       try {
@@ -98,17 +283,34 @@
           mapsBtn.classList.remove('hidden');
         }
         if (c.foto_cover) {
-          document.getElementById('hero-section').style.backgroundImage = `url('${c.foto_cover}')`;
-          document.getElementById('hero-overlay').classList.remove('hidden');
+          document.getElementById('cover-overlay').style.backgroundImage = `url('${c.foto_cover}')`;
+          document.getElementById('hero-tint').classList.remove('hidden');
         }
         if (c.foto_galeri) {
           const urls = c.foto_galeri.split(',').map(u => u.trim()).filter(Boolean);
           if (urls.length > 0) {
             document.getElementById('galeri-section').classList.remove('hidden');
-            document.getElementById('galeri-grid').innerHTML = urls.map(u =>
-              `<img src="${u}" class="w-full h-40 object-cover rounded-xl border border-stone-200" />`
-            ).join('');
+            document.getElementById('galeri-grid').innerHTML = urls.map((u, idx) => {
+              const isFeatured = idx === 0;
+              return `
+                <button type="button" onclick="openLightbox('${u.replace(/'/g, "\\'")}')" class="group relative overflow-hidden rounded-xl border border-[#d8bf8c] shadow-sm focus:outline-none ${isFeatured ? 'col-span-2 aspect-[4/3]' : 'aspect-square'}">
+                  <img src="${u}" loading="lazy" alt="Foto galeri ${idx + 1}" class="w-full h-full object-cover transition duration-300 group-hover:scale-105" />
+                  <span class="absolute bottom-2 right-2 bg-[#3e2715]/65 text-[#fbf6ec] text-[10px] px-2 py-0.5 rounded-full opacity-0 group-hover:opacity-100 transition">
+                    Perbesar
+                  </span>
+                </button>`;
+            }).join('');
           }
+        }
+        if (c.bank_norek) {
+          document.getElementById('card-bank').classList.remove('hidden');
+          if (c.bank_nama) document.getElementById('cfg-bank-nama').innerText = c.bank_nama;
+          document.getElementById('cfg-bank-norek').innerText = c.bank_norek;
+          if (c.bank_atas_nama) document.getElementById('cfg-bank-an').innerText = c.bank_atas_nama;
+        }
+        if (c.qris_url) {
+          document.getElementById('card-qris').classList.remove('hidden');
+          document.getElementById('cfg-qris-img').src = c.qris_url;
         }
       } catch (e) {}
     }
@@ -119,19 +321,48 @@
         const json = await res.json();
         const container = document.getElementById('list-ucapan');
         if (!json.data || json.data.length === 0) {
-          container.innerHTML = '<p class="text-xs text-stone-400">Belum ada ucapan.</p>';
+          container.innerHTML = '<p class="text-xs text-[#8c6b3b]">Belum ada ucapan.</p>';
           return;
         }
         container.innerHTML = json.data.map(item => `
-          <div class="bg-white p-3.5 rounded-lg border border-stone-200 text-sm">
+          <div class="bg-[#fffaf0] p-3.5 rounded-xl border border-[#e0cda3] text-sm">
             <div class="flex justify-between items-center mb-1">
-              <span class="font-semibold text-stone-800">${item.Nama}</span>
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">${item.Kehadiran}</span>
+              <span class="font-semibold text-[#3e2715]">${item.Nama}</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#efe0c2] text-[#5c3d22]">${item.Kehadiran}</span>
             </div>
-            <p class="text-stone-600 text-xs">${item.Pesan}</p>
+            <p class="text-[#7d613c] text-xs leading-relaxed">${item.Pesan}</p>
           </div>`).join('');
       } catch (err) {}
     }
+
+    document.getElementById('form-hadiah').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-hadiah');
+      const status = document.getElementById('hadiah-status');
+      btn.disabled = true; btn.innerText = 'Mengirim...';
+      try {
+        await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'addHadiah',
+            nama: document.getElementById('hadiah-nama').value,
+            metode: document.getElementById('hadiah-metode').value,
+            nominal: document.getElementById('hadiah-nominal').value || 0,
+            catatan: document.getElementById('hadiah-catatan').value
+          })
+        });
+        status.innerText = 'Terima kasih! Konfirmasi hadiahmu sudah tercatat.';
+        status.classList.remove('hidden');
+        document.getElementById('hadiah-nominal').value = '';
+        document.getElementById('hadiah-catatan').value = '';
+      } catch (err) {
+        status.innerText = 'Gagal mengirim, silakan coba lagi.';
+        status.classList.remove('hidden');
+      } finally {
+        btn.disabled = false; btn.innerText = 'Kirim Konfirmasi Hadiah';
+      }
+    });
 
     document.getElementById('form-rsvp').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -139,6 +370,7 @@
       btn.disabled = true; btn.innerText = 'Mengirim...';
       await fetch(API_URL, {
         method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           action: 'addRSVP',
           nama: document.getElementById('input-nama').value,
