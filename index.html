@@ -394,6 +394,33 @@
       navigator.clipboard.writeText(norek).then(() => alert('Nomor rekening disalin: ' + norek));
     }
 
+        function formatTanggalWIB(dateObj) {
+      return dateObj.toLocaleDateString('id-ID', {
+        timeZone: 'Asia/Jakarta',
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    function normalisasiTanggalConfig(raw) {
+      if (raw === null || raw === undefined) return '';
+      if (raw instanceof Date && !Number.isNaN(raw.getTime())) {
+        return formatTanggalWIB(raw);
+      }
+      const s = String(raw).trim();
+      if (!s) return '';
+
+      if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
+        const d = new Date(s);
+        if (!Number.isNaN(d.getTime())) {
+          return formatTanggalWIB(d);
+        }
+      }
+      return s;
+    }
+
     function parseTanggalAcara(tanggalStr, waktuStr) {
       if (!tanggalStr) return null;
       const clean = String(tanggalStr).trim();
@@ -404,6 +431,23 @@
         if (mTime) {
           hour = Math.min(23, Math.max(0, parseInt(mTime[1], 10)));
           minute = Math.min(59, Math.max(0, parseInt(mTime[2], 10)));
+        }
+      }
+
+      // Jika berasal dari ISO UTC (misal 2027-04-03T17:00:00.000Z), ambil tanggal kalender WIB-nya dulu
+      if (/^\d{4}-\d{2}-\d{2}T/.test(clean)) {
+        const utcDate = new Date(clean);
+        if (!Number.isNaN(utcDate.getTime())) {
+          const parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Jakarta',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+          }).formatToParts(utcDate);
+          const y = Number(parts.find(p => p.type === 'year').value);
+          const m = Number(parts.find(p => p.type === 'month').value) - 1;
+          const d = Number(parts.find(p => p.type === 'day').value);
+          return new Date(y, m, d, hour, minute, 0);
         }
       }
 
@@ -419,7 +463,7 @@
         return new Date(Number(dmyMatch[3]), Number(dmyMatch[2]) - 1, Number(dmyMatch[1]), hour, minute, 0);
       }
 
-      // Format Indonesia: "Sabtu, 12 Desember 2026" atau "12 Desember 2026"
+      // Format Indonesia: "Minggu, 4 April 2027" atau "4 April 2027"
       const idMatch = clean.toLowerCase().match(/(\d{1,2})\s+([a-zA-Z]+)\s+(\d{4})/);
       if (idMatch) {
         const day = Number(idMatch[1]);
@@ -433,6 +477,7 @@
       const fallback = new Date(clean);
       return Number.isNaN(fallback.getTime()) ? null : fallback;
     }
+
 
     function updateCountdown() {
       const target = countdownTarget || parseTanggalAcara(currentConfig.tanggal, currentConfig.waktu);
