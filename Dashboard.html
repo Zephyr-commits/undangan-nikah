@@ -95,12 +95,38 @@
         <p class="text-xs text-slate-500 mb-5">Perubahan langsung tersimpan ke Google Sheets dan otomatis tampil di halaman undangan.</p>
         <form id="form-config" class="space-y-4">
           <div class="grid sm:grid-cols-2 gap-4">
-            <div><label class="block text-xs font-medium text-slate-600 mb-1">Judul / Nama Mempelai</label><input type="text" id="cfg-judul_mempelai" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" /></div>
-            <div><label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Acara</label><input type="text" id="cfg-tanggal" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" /></div>
-            <div><label class="block text-xs font-medium text-slate-600 mb-1">Waktu Acara</label><input type="text" id="cfg-waktu" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" /></div>
-            <div><label class="block text-xs font-medium text-slate-600 mb-1">Link Google Maps</label><input type="url" id="cfg-maps_url" placeholder="https://maps.google.com/..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" /></div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Judul / Nama Mempelai</label>
+              <input type="text" id="cfg-judul_mempelai" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Acara</label>
+              <input type="date" id="cfg-tanggal" oninput="updateDatePreview()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              <p id="preview-tanggal" class="text-[11px] text-slate-500 mt-1"></p>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Waktu Acara</label>
+              <div class="flex items-center gap-2">
+                <input type="time" id="cfg-waktu-mulai" oninput="updateTimePreview()" class="flex-1 border border-slate-300 rounded-lg px-2 py-2 text-sm" />
+                <span class="text-xs text-slate-400">s/d</span>
+                <input type="time" id="cfg-waktu-selesai" oninput="updateTimePreview()" class="flex-1 border border-slate-300 rounded-lg px-2 py-2 text-sm" />
+                <select id="cfg-zona" onchange="updateTimePreview()" class="border border-slate-300 rounded-lg px-2 py-2 text-sm bg-white">
+                  <option value="WIB">WIB</option>
+                  <option value="WITA">WITA</option>
+                  <option value="WIT">WIT</option>
+                </select>
+              </div>
+              <p id="preview-waktu" class="text-[11px] text-slate-500 mt-1">Kosongkan jam selesai untuk menampilkan "- Selesai"</p>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Link Google Maps</label>
+              <input type="url" id="cfg-maps_url" placeholder="https://maps.google.com/..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
           </div>
-          <div><label class="block text-xs font-medium text-slate-600 mb-1">Alamat / Lokasi Acara</label><input type="text" id="cfg-lokasi" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" /></div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Alamat / Lokasi Acara</label>
+            <input type="text" id="cfg-lokasi" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">URL Foto Cover (Link langsung gambar)</label>
             <input type="url" id="cfg-foto_cover" oninput="previewCover()" placeholder="https://..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
@@ -120,11 +146,65 @@
   </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbzreCeS9aD9UNkBNTRXhLJpYfoFb_IXCrnl5vBFB9Ied-nBZrvlMXGSLoF5Syw-YHpb7A/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwU98NT6qkdJ25dKAxR9qXNhpNxxPakwkNwPslSeAoS3DVd0Tax-r_rjqtlrsP7axAf/exec';
     const BASE_INVITE_URL = 'https://zephyr-commits.github.io/undangan-nikah/';
 
     let sessionToken = localStorage.getItem('inv_token') || '';
     let userRole = localStorage.getItem('inv_role') || '';
+
+    const BULAN_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    const HARI_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+    function formatTanggalIndo(isoDate) {
+      if (!isoDate) return '';
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return `${HARI_ID[dt.getDay()]}, ${d} ${BULAN_ID[m - 1]} ${y}`;
+    }
+
+    function parseTanggalIndoToISO(str) {
+      if (!str) return '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+      const match = str.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+      if (!match) return '';
+      const d = String(match[1]).padStart(2, '0');
+      const mIdx = BULAN_ID.findIndex(b => b.toLowerCase() === match[2].toLowerCase());
+      if (mIdx === -1) return '';
+      const m = String(mIdx + 1).padStart(2, '0');
+      return `${match[3]}-${m}-${d}`;
+    }
+
+    function updateDatePreview() {
+      const val = document.getElementById('cfg-tanggal').value;
+      document.getElementById('preview-tanggal').innerText = val ? 'Tampilan: ' + formatTanggalIndo(val) : '';
+    }
+
+    function formatWaktuIndo() {
+      const mulai = document.getElementById('cfg-waktu-mulai').value.replace(':', '.');
+      const selesai = document.getElementById('cfg-waktu-selesai').value.replace(':', '.');
+      const zona = document.getElementById('cfg-zona').value || 'WIB';
+      if (!mulai) return '';
+      if (!selesai) return `Pukul ${mulai} ${zona} - Selesai`;
+      return `Pukul ${mulai} - ${selesai} ${zona}`;
+    }
+
+    function parseWaktuIndo(str) {
+      if (!str) return;
+      const times = str.match(/\d{2}[:.]\d{2}/g) || [];
+      if (times[0]) document.getElementById('cfg-waktu-mulai').value = times[0].replace('.', ':');
+      if (times[1]) document.getElementById('cfg-waktu-selesai').value = times[1].replace('.', ':');
+      if (/WITA/i.test(str)) document.getElementById('cfg-zona').value = 'WITA';
+      else if (/WIT/i.test(str)) document.getElementById('cfg-zona').value = 'WIT';
+      else document.getElementById('cfg-zona').value = 'WIB';
+      updateTimePreview();
+    }
+
+    function updateTimePreview() {
+      const hasil = formatWaktuIndo();
+      document.getElementById('preview-waktu').innerText = hasil
+        ? 'Tampilan: ' + hasil
+        : 'Kosongkan jam selesai untuk menampilkan "- Selesai"';
+    }
 
     function showApp() {
       document.getElementById('login-screen').classList.add('hidden');
@@ -138,7 +218,11 @@
     }
 
     function logout() {
-      fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'logout', token: sessionToken }) }).catch(() => {});
+      fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'logout', token: sessionToken })
+      }).catch(() => {});
       localStorage.removeItem('inv_token');
       localStorage.removeItem('inv_role');
       sessionToken = '';
@@ -166,6 +250,7 @@
       try {
         const res = await fetch(API_URL, {
           method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'login',
             username: document.getElementById('login-user').value.trim(),
@@ -229,13 +314,21 @@
     }
 
     async function markSent(rowIndex) {
-      await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'updateStatusKirim', token: sessionToken, rowIndex }) });
+      await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'updateStatusKirim', token: sessionToken, rowIndex })
+      });
       setTimeout(loadTamu, 800);
     }
 
     async function deleteTamu(rowIndex) {
       if (!confirm('Yakin hapus tamu ini?')) return;
-      await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'deleteTamu', token: sessionToken, rowIndex }) });
+      await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'deleteTamu', token: sessionToken, rowIndex })
+      });
       loadTamu();
     }
 
@@ -244,6 +337,7 @@
       const btn = document.getElementById('btn-tambah'); btn.disabled = true;
       await fetch(API_URL, {
         method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           action: 'addTamu', token: sessionToken,
           nama: document.getElementById('new-nama').value,
@@ -260,11 +354,13 @@
       const json = await res.json();
       if (json.status === 'success') {
         const c = json.data;
-        ['judul_mempelai', 'tanggal', 'waktu', 'lokasi', 'maps_url', 'foto_cover', 'foto_galeri'].forEach(k => {
+        ['judul_mempelai', 'tanggal', 'lokasi', 'maps_url', 'foto_cover', 'foto_galeri'].forEach(k => {
           const el = document.getElementById('cfg-' + k);
-          if (el) el.value = c[k] || '';
+          if (el) el.value = (k === 'tanggal') ? parseTanggalIndoToISO(c[k]) : (c[k] || '');
         });
         previewCover();
+        updateDatePreview();
+        parseWaktuIndo(c.waktu || '');
       }
     }
 
@@ -281,9 +377,19 @@
       btn.disabled = true; btn.innerText = 'Menyimpan...';
       const config = {};
       ['judul_mempelai', 'tanggal', 'waktu', 'lokasi', 'maps_url', 'foto_cover', 'foto_galeri'].forEach(k => {
-        config[k] = document.getElementById('cfg-' + k).value.trim();
+        if (k === 'tanggal') {
+          config[k] = formatTanggalIndo(document.getElementById('cfg-tanggal').value);
+        } else if (k === 'waktu') {
+          config[k] = formatWaktuIndo();
+        } else {
+          config[k] = document.getElementById('cfg-' + k).value.trim();
+        }
       });
-      const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'saveConfig', token: sessionToken, config }) });
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'saveConfig', token: sessionToken, config })
+      });
       const json = await res.json();
       btn.disabled = false; btn.innerText = 'Simpan Perubahan Undangan';
       if (json.status === 'success') {
