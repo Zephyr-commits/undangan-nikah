@@ -566,29 +566,40 @@
           document.getElementById('wrap-foto-wanita').classList.remove('hidden');
         }
 
-        const rawTanggal = c.tanggal ?? c.Tanggal ?? c.tanggal_acara ?? c.tgl_acara ?? '';
+        // Dukungan 2 Acara (?acara=2)
+        const isAcara2 = params.get('acara') === '2';
+
+        const rawTanggal = (isAcara2 && c.tanggal_2)
+          ? c.tanggal_2
+          : (c.tanggal ?? c.Tanggal ?? c.tanggal_acara ?? c.tgl_acara ?? '');
         const tanggalTampil = normalisasiTanggalConfig(rawTanggal);
         if (tanggalTampil) {
           currentConfig.tanggal = tanggalTampil;
           document.getElementById('cfg-tanggal').innerText = tanggalTampil;
         }
-        if (c.waktu) {
-          currentConfig.waktu = c.waktu;
-          document.getElementById('cfg-waktu').innerText = c.waktu;
+
+        const waktuPilih = (isAcara2 && c.waktu_2) ? c.waktu_2 : c.waktu;
+        if (waktuPilih) {
+          currentConfig.waktu = waktuPilih;
+          document.getElementById('cfg-waktu').innerText = waktuPilih;
         }
-        if (c.lokasi) {
-          currentConfig.lokasi = c.lokasi;
-          document.getElementById('cfg-lokasi').innerText = c.lokasi;
+
+        const lokasiPilih = (isAcara2 && c.lokasi_2) ? c.lokasi_2 : c.lokasi;
+        if (lokasiPilih) {
+          currentConfig.lokasi = lokasiPilih;
+          document.getElementById('cfg-lokasi').innerText = lokasiPilih;
         }
 
         countdownTarget = parseTanggalAcara(rawTanggal || currentConfig.tanggal, currentConfig.waktu);
         updateCountdown();
 
-        if (c.maps_url) {
+        const mapsPilih = (isAcara2 && c.maps_url_2) ? c.maps_url_2 : c.maps_url;
+        if (mapsPilih) {
           const mapsBtn = document.getElementById('cfg-maps');
-          mapsBtn.href = c.maps_url;
+          mapsBtn.href = mapsPilih;
           mapsBtn.classList.remove('hidden');
         }
+
         if (c.foto_cover) {
           const coverUrl = c.foto_cover.includes('?') ? `${c.foto_cover}&_t=${cacheBust}` : `${c.foto_cover}?_t=${cacheBust}`;
           document.getElementById('cover-overlay').style.backgroundImage = `url('${coverUrl}')`;
