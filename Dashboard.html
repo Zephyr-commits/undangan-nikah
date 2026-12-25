@@ -6,157 +6,295 @@
   <title>Dashboard Undangan</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-50 text-slate-800 p-6 font-sans">
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen">
 
-  <div class="max-w-5xl mx-auto">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-2">
-      <div>
-        <h1 class="text-2xl font-bold text-slate-900">Dashboard Tamu Undangan</h1>
-        <p class="text-sm text-slate-500">Terhubung langsung ke Google Sheets</p>
-      </div>
-      <button onclick="loadTamu()" class="bg-slate-800 text-white text-xs px-4 py-2 rounded-lg hover:bg-slate-700 w-fit">
-        Refresh Data
-      </button>
-    </div>
-
-    <!-- Statistik -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-      <div class="bg-white p-4 rounded-xl border border-slate-200">
-        <p class="text-xs text-slate-500">Total Undangan</p>
-        <p id="stat-total" class="text-2xl font-bold mt-1">0</p>
-      </div>
-      <div class="bg-white p-4 rounded-xl border border-slate-200">
-        <p class="text-xs text-slate-500">Sudah Dikirim WA</p>
-        <p id="stat-terkirim" class="text-2xl font-bold text-blue-600 mt-1">0</p>
-      </div>
-      <div class="bg-white p-4 rounded-xl border border-slate-200">
-        <p class="text-xs text-slate-500">Konfirmasi Hadir</p>
-        <p id="stat-hadir" class="text-2xl font-bold text-emerald-600 mt-1">0</p>
-      </div>
-      <div class="bg-white p-4 rounded-xl border border-slate-200">
-        <p class="text-xs text-slate-500">Tidak Hadir</p>
-        <p id="stat-tidak" class="text-2xl font-bold text-rose-600 mt-1">0</p>
-      </div>
-    </div>
-
-    <!-- Form Tambah Tamu -->
-    <div class="bg-white p-5 rounded-xl border border-slate-200 mb-6">
-      <h2 class="text-sm font-semibold mb-3">Tambah Tamu Baru</h2>
-      <form id="form-tamu" class="flex flex-col sm:flex-row gap-3">
-        <input type="text" id="new-nama" placeholder="Nama Tamu (misal: Budi Santoso)" required class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-        <input type="text" id="new-wa" placeholder="No WA (misal: 628123456789)" required class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-        <button type="submit" id="btn-tambah" class="bg-emerald-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700">
-          Simpan ke Sheets
+  <!-- HALAMAN LOGIN -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 max-w-sm w-full">
+      <h1 class="text-xl font-bold text-slate-900 mb-1">Login Dashboard</h1>
+      <p class="text-xs text-slate-500 mb-6">Masuk sebagai Admin atau Viewer</p>
+      <form id="form-login" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Username</label>
+          <input type="text" id="login-user" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-800" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Password</label>
+          <input type="password" id="login-pass" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-800" />
+        </div>
+        <p id="login-error" class="text-xs text-rose-600 hidden"></p>
+        <button type="submit" id="btn-login" class="w-full bg-slate-900 text-white py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 transition">
+          Masuk
         </button>
       </form>
     </div>
+  </div>
 
-    <!-- Tabel Daftar Tamu -->
-    <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
-      <table class="w-full text-left text-sm">
-        <thead class="bg-slate-100 text-slate-600 text-xs uppercase">
-          <tr>
-            <th class="p-3">Nama Tamu</th>
-            <th class="p-3">No. WA</th>
-            <th class="p-3">Status WA</th>
-            <th class="p-3">RSVP</th>
-            <th class="p-3">Aksi</th>
-          </tr>
-        </thead>
-        <tbody id="table-body" class="divide-y divide-slate-200">
-          <tr><td colspan="5" class="p-4 text-center text-slate-400">Memuat data...</td></tr>
-        </tbody>
-      </table>
+  <!-- HALAMAN UTAMA DASHBOARD -->
+  <div id="app-screen" class="hidden p-4 sm:p-6 max-w-5xl mx-auto">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-2xl font-bold text-slate-900">Dashboard Undangan</h1>
+          <span id="role-badge" class="text-[11px] font-semibold uppercase px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700"></span>
+        </div>
+        <p class="text-xs text-slate-500 mt-0.5">Terhubung aman ke Google Sheets via Session Token</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="loadTamu()" class="bg-white border border-slate-300 text-slate-700 text-xs px-3 py-2 rounded-lg hover:bg-slate-100">Refresh</button>
+        <button onclick="logout()" class="bg-rose-50 text-rose-600 border border-rose-200 text-xs px-3 py-2 rounded-lg hover:bg-rose-100">Keluar</button>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex gap-2 border-b border-slate-200 mb-6">
+      <button onclick="switchTab('tamu')" id="tab-tamu" class="px-4 py-2 text-sm font-medium border-b-2 border-slate-900 text-slate-900">Daftar Tamu & WA</button>
+      <button onclick="switchTab('editor')" id="tab-editor" class="hidden px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800">Editor Undangan</button>
+    </div>
+
+    <!-- TAB 1: DAFTAR TAMU -->
+    <div id="view-tamu">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+        <div class="bg-white p-4 rounded-xl border border-slate-200"><p class="text-xs text-slate-500">Total Undangan</p><p id="stat-total" class="text-2xl font-bold mt-1">0</p></div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200"><p class="text-xs text-slate-500">Sudah Dikirim WA</p><p id="stat-terkirim" class="text-2xl font-bold text-blue-600 mt-1">0</p></div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200"><p class="text-xs text-slate-500">Konfirmasi Hadir</p><p id="stat-hadir" class="text-2xl font-bold text-emerald-600 mt-1">0</p></div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200"><p class="text-xs text-slate-500">Tidak Hadir</p><p id="stat-tidak" class="text-2xl font-bold text-rose-600 mt-1">0</p></div>
+      </div>
+
+      <div id="admin-add-tamu" class="hidden bg-white p-5 rounded-xl border border-slate-200 mb-6">
+        <h2 class="text-sm font-semibold mb-3">Tambah Tamu Baru</h2>
+        <form id="form-tamu" class="flex flex-col sm:flex-row gap-3">
+          <input type="text" id="new-nama" placeholder="Nama Tamu" required class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          <input type="text" id="new-wa" placeholder="No WA (misal: 628123456789)" required class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          <button type="submit" id="btn-tambah" class="bg-emerald-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700">Simpan</button>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-100 text-slate-600 text-xs uppercase">
+            <tr>
+              <th class="p-3">Nama Tamu</th>
+              <th class="p-3">No. WA</th>
+              <th class="p-3">Status WA</th>
+              <th class="p-3">RSVP</th>
+              <th class="p-3">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="table-body" class="divide-y divide-slate-200">
+            <tr><td colspan="5" class="p-4 text-center text-slate-400">Memuat data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 2: EDITOR UNDANGAN (Admin Only) -->
+    <div id="view-editor" class="hidden">
+      <div class="bg-white p-6 rounded-xl border border-slate-200">
+        <h2 class="text-base font-bold text-slate-900 mb-1">Edit Konten Undangan</h2>
+        <p class="text-xs text-slate-500 mb-5">Perubahan langsung tersimpan ke Google Sheets dan otomatis tampil di halaman undangan.</p>
+        <form id="form-config" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label class="block text-xs font-medium text-slate-600 mb-1">Judul / Nama Mempelai</label><input type="text" id="cfg-judul_mempelai" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Acara</label><input type="text" id="cfg-tanggal" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-medium text-slate-600 mb-1">Waktu Acara</label><input type="text" id="cfg-waktu" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-medium text-slate-600 mb-1">Link Google Maps</label><input type="url" id="cfg-maps_url" placeholder="https://maps.google.com/..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" /></div>
+          </div>
+          <div><label class="block text-xs font-medium text-slate-600 mb-1">Alamat / Lokasi Acara</label><input type="text" id="cfg-lokasi" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" /></div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">URL Foto Cover (Link langsung gambar)</label>
+            <input type="url" id="cfg-foto_cover" oninput="previewCover()" placeholder="https://..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <img id="preview-cover-img" src="" alt="Preview Cover" class="mt-2 h-36 rounded-lg object-cover border border-slate-200 hidden" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">URL Foto Galeri (pisahkan dengan tanda koma)</label>
+            <textarea id="cfg-foto_galeri" rows="2" placeholder="https://img1.jpg, https://img2.jpg" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"></textarea>
+          </div>
+          <div class="flex items-center gap-3 pt-2">
+            <button type="submit" id="btn-save-cfg" class="bg-slate-900 text-white px-6 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800">Simpan Perubahan Undangan</button>
+            <span id="cfg-status" class="text-xs text-emerald-600 hidden">Tersimpan!</span>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbzreCeS9aD9UNkBNTRXhLJpYfoFb_IXCrnl5vBFB9Ied-nBZrvlMXGSLoF5Syw-YHpb7A/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwU98NT6qkdJ25dKAxR9qXNhpNxxPakwkNwPslSeAoS3DVd0Tax-r_rjqtlrsP7axAf/exec';
     const BASE_INVITE_URL = 'https://zephyr-commits.github.io/undangan-nikah/';
+
+    let sessionToken = localStorage.getItem('inv_token') || '';
+    let userRole = localStorage.getItem('inv_role') || '';
+
+    function showApp() {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-screen').classList.remove('hidden');
+      document.getElementById('role-badge').innerText = userRole;
+      const isAdmin = userRole === 'admin';
+      document.getElementById('tab-editor').classList.toggle('hidden', !isAdmin);
+      document.getElementById('admin-add-tamu').classList.toggle('hidden', !isAdmin);
+      loadTamu();
+      if (isAdmin) loadConfig();
+    }
+
+    function logout() {
+      fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'logout', token: sessionToken }) }).catch(() => {});
+      localStorage.removeItem('inv_token');
+      localStorage.removeItem('inv_role');
+      sessionToken = '';
+      userRole = '';
+      document.getElementById('app-screen').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+    }
+
+    function switchTab(tab) {
+      document.getElementById('view-tamu').classList.toggle('hidden', tab !== 'tamu');
+      document.getElementById('view-editor').classList.toggle('hidden', tab !== 'editor');
+      document.getElementById('tab-tamu').className = tab === 'tamu'
+        ? 'px-4 py-2 text-sm font-medium border-b-2 border-slate-900 text-slate-900'
+        : 'px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800';
+      document.getElementById('tab-editor').className = tab === 'editor'
+        ? 'px-4 py-2 text-sm font-medium border-b-2 border-slate-900 text-slate-900'
+        : 'px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800';
+    }
+
+    document.getElementById('form-login').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-login');
+      const errEl = document.getElementById('login-error');
+      btn.disabled = true; btn.innerText = 'Memeriksa...'; errEl.classList.add('hidden');
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'login',
+            username: document.getElementById('login-user').value.trim(),
+            password: document.getElementById('login-pass').value
+          })
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          sessionToken = json.token; userRole = json.role;
+          localStorage.setItem('inv_token', sessionToken);
+          localStorage.setItem('inv_role', userRole);
+          showApp();
+        } else {
+          errEl.innerText = json.message || 'Login gagal';
+          errEl.classList.remove('hidden');
+        }
+      } catch (err) {
+        errEl.innerText = 'Gagal terhubung ke server.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false; btn.innerText = 'Masuk';
+      }
+    });
 
     async function loadTamu() {
       const tbody = document.getElementById('table-body');
       try {
-        const res = await fetch(`${API_URL}?action=getTamu`);
+        const res = await fetch(`${API_URL}?action=getTamu&token=${encodeURIComponent(sessionToken)}`);
         const json = await res.json();
+        if (json.status !== 'success') { logout(); return; }
         const data = json.data || [];
-
         document.getElementById('stat-total').innerText = data.length;
         document.getElementById('stat-terkirim').innerText = data.filter(t => t.Status_Kirim === 'Sudah').length;
         document.getElementById('stat-hadir').innerText = data.filter(t => t.Konfirmasi === 'Hadir').length;
         document.getElementById('stat-tidak').innerText = data.filter(t => t.Konfirmasi === 'Tidak Hadir').length;
-
         if (data.length === 0) {
           tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400">Belum ada data tamu.</td></tr>';
           return;
         }
-
+        const isAdmin = userRole === 'admin';
         tbody.innerHTML = data.map(t => {
           const inviteLink = `${BASE_INVITE_URL}?to=${encodeURIComponent(t.Nama_Tamu)}`;
-          const waText = `Halo ${t.Nama_Tamu}, kami bermaksud mengundang Anda ke acara pernikahan kami. Silakan buka tautan undangan berikut:\n\n${inviteLink}\n\nTerima kasih atas doa restunya.`;
+          const waText = `Halo ${t.Nama_Tamu}, kami mengundang Anda ke acara pernikahan kami. Silakan buka tautan undangan berikut:\n\n${inviteLink}\n\nTerima kasih.`;
           const waUrl = `https://wa.me/${t.No_WA}?text=${encodeURIComponent(waText)}`;
-
           return `
             <tr class="hover:bg-slate-50">
               <td class="p-3 font-medium">${t.Nama_Tamu}</td>
               <td class="p-3 text-slate-500">${t.No_WA}</td>
-              <td class="p-3">
-                <span class="text-xs px-2 py-1 rounded-full ${t.Status_Kirim === 'Sudah' ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-600'}">
-                  ${t.Status_Kirim}
-                </span>
-              </td>
+              <td class="p-3"><span class="text-xs px-2 py-1 rounded-full ${t.Status_Kirim === 'Sudah' ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-600'}">${t.Status_Kirim}</span></td>
               <td class="p-3 text-xs">${t.Konfirmasi || '-'} (${t.Jumlah_Tamu || 0} org)</td>
-              <td class="p-3 flex gap-2">
-                <a href="${waUrl}" target="_blank" onclick="markSent(${t.rowIndex})" class="bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-lg hover:bg-emerald-700">
-                  Kirim WA
-                </a>
-                <button onclick="navigator.clipboard.writeText('${inviteLink}'); alert('Link disalin!')" class="border border-slate-300 text-xs px-3 py-1.5 rounded-lg hover:bg-slate-100">
-                  Salin Link
-                </button>
+              <td class="p-3 flex flex-wrap gap-1.5">
+                <a href="${waUrl}" target="_blank" onclick="markSent(${t.rowIndex})" class="bg-emerald-600 text-white text-xs px-2.5 py-1.5 rounded-lg hover:bg-emerald-700">Kirim WA</a>
+                <button onclick="navigator.clipboard.writeText('${inviteLink}'); alert('Link disalin!')" class="border border-slate-300 text-xs px-2.5 py-1.5 rounded-lg hover:bg-slate-100">Salin</button>
+                ${isAdmin ? `<button onclick="deleteTamu(${t.rowIndex})" class="text-rose-600 border border-rose-200 text-xs px-2.5 py-1.5 rounded-lg hover:bg-rose-50">Hapus</button>` : ''}
               </td>
-            </tr>
-          `;
+            </tr>`;
         }).join('');
       } catch (err) {
-        tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-rose-500">Gagal memuat data. Cek URL API Apps Script.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-rose-500">Gagal memuat data.</td></tr>';
       }
     }
 
     async function markSent(rowIndex) {
-      await fetch(API_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: JSON.stringify({ action: 'updateStatusKirim', rowIndex })
-      });
-      setTimeout(loadTamu, 1000);
+      await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'updateStatusKirim', token: sessionToken, rowIndex }) });
+      setTimeout(loadTamu, 800);
+    }
+
+    async function deleteTamu(rowIndex) {
+      if (!confirm('Yakin hapus tamu ini?')) return;
+      await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'deleteTamu', token: sessionToken, rowIndex }) });
+      loadTamu();
     }
 
     document.getElementById('form-tamu').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const btn = document.getElementById('btn-tambah');
-      btn.disabled = true;
-      btn.innerText = 'Menyimpan...';
-
-      const payload = {
-        action: 'addTamu',
-        nama: document.getElementById('new-nama').value,
-        wa: document.getElementById('new-wa').value.replace(/[^0-9]/g, '')
-      };
-
+      const btn = document.getElementById('btn-tambah'); btn.disabled = true;
       await fetch(API_URL, {
         method: 'POST',
-        mode: 'no-cors',
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+          action: 'addTamu', token: sessionToken,
+          nama: document.getElementById('new-nama').value,
+          wa: document.getElementById('new-wa').value.replace(/[^0-9]/g, '')
+        })
       });
-
       document.getElementById('new-nama').value = '';
       document.getElementById('new-wa').value = '';
-      btn.disabled = false;
-      btn.innerText = 'Simpan ke Sheets';
-      setTimeout(loadTamu, 1200);
+      btn.disabled = false; loadTamu();
     });
 
-    loadTamu();
+    async function loadConfig() {
+      const res = await fetch(`${API_URL}?action=getConfig`);
+      const json = await res.json();
+      if (json.status === 'success') {
+        const c = json.data;
+        ['judul_mempelai', 'tanggal', 'waktu', 'lokasi', 'maps_url', 'foto_cover', 'foto_galeri'].forEach(k => {
+          const el = document.getElementById('cfg-' + k);
+          if (el) el.value = c[k] || '';
+        });
+        previewCover();
+      }
+    }
+
+    function previewCover() {
+      const url = document.getElementById('cfg-foto_cover').value.trim();
+      const img = document.getElementById('preview-cover-img');
+      if (url) { img.src = url; img.classList.remove('hidden'); } else { img.classList.add('hidden'); }
+    }
+
+    document.getElementById('form-config').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-save-cfg');
+      const status = document.getElementById('cfg-status');
+      btn.disabled = true; btn.innerText = 'Menyimpan...';
+      const config = {};
+      ['judul_mempelai', 'tanggal', 'waktu', 'lokasi', 'maps_url', 'foto_cover', 'foto_galeri'].forEach(k => {
+        config[k] = document.getElementById('cfg-' + k).value.trim();
+      });
+      const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'saveConfig', token: sessionToken, config }) });
+      const json = await res.json();
+      btn.disabled = false; btn.innerText = 'Simpan Perubahan Undangan';
+      if (json.status === 'success') {
+        status.classList.remove('hidden');
+        setTimeout(() => status.classList.add('hidden'), 3000);
+      } else {
+        alert(json.message || 'Gagal menyimpan');
+      }
+    });
+
+    if (sessionToken && userRole) showApp();
   </script>
 </body>
 </html>
